@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="nb">
 <head>
-  <!-- Google tag (GTM-P97VQR9W) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P97VQR9W"></script>
+  <!-- Google tag (GTM-P97VQR9W): selve gtm.js lastes først etter «Godta» i cookie-banneret (js/main.js, seksjon 6) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'});
     gtag('js', new Date());
   </script>
 <!-- BK:FELLES hode START -->
@@ -172,6 +172,7 @@
 
     <h2 id="statistikk">Besøksstatistikk</h2>
     <p>Sier du «Godta» i banneret, bruker vi <strong>Vercel Web Analytics</strong> til å telle besøk og se hvilke sider som blir lest. Den bruker ingen informasjonskapsler og sporer deg ikke på tvers av nettsteder. For å telle unike besøk lager Vercel en hash av forespørselen din, og ifølge Vercel kastes den etter 24 timer. Vi ser bare samlede tall, aldri hvem som har vært innom.</p>
+    <p>Sier du «Godta», laster vi også <strong>Google Tag Manager</strong> (Google Ireland Ltd.). Den kan sette informasjonskapsler fra Google for å måle hvordan siden brukes og hvordan annonser virker. Sier du «Avvis», lastes ikke Google-taggen, og ingen slike informasjonskapsler settes. Grunnlaget er samtykket ditt (artikkel 6 nr. 1 bokstav a), og du kan trekke det tilbake når som helst med knappen nederst på denne siden.</p>
     <p>Grunnlaget er samtykket ditt (artikkel 6 nr. 1 bokstav a). Sier du «Avvis», eller lar banneret være, lastes ikke statistikken i det hele tatt.</p>
     <div class="juss__boks">
       <p data-samtykke-valg>Valget ditt for statistikk vises her.</p>
@@ -202,6 +203,7 @@
         <tbody>
           <tr><td>Supabase Inc. (USA)</td><td>Database for ventelista</td><td>Datasenter i EU. Selskapet kan få tilgang fra USA.</td></tr>
           <tr><td>Upstash Inc. (USA)</td><td>Database for topplista og spamvernet</td><td>Datasenter i EU (Frankfurt). Selskapet kan få tilgang fra USA.</td></tr>
+          <tr><td>Google Ireland Ltd. (EU/USA)</td><td>Google Tag Manager: statistikk og måling av annonser, bare etter samtykke</td><td>EU, med mulig overføring til USA.</td></tr>
           <tr><td>Vercel Inc. (USA)</td><td>Drift av nettsiden, serverfunksjoner og besøksstatistikk</td><td>Globalt nettverk; serverfunksjonene kjører i én valgt region.</td></tr>
         </tbody>
       </table>

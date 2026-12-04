@@ -1032,6 +1032,15 @@
       s.defer = true;
       s.src = '/_vercel/insights/script.js';
       document.head.appendChild(s);
+      /* Google-taggen (GTM-P97VQR9W). Standard er «denied» (satt i <head>),
+         så den får bare sette informasjonskapsler etter «Godta». */
+      if (window.gtag) {
+        window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+      }
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P97VQR9W';
+      document.head.appendChild(g);
     }
     function husk(svar) { try { localStorage.setItem(NOKKEL, svar); } catch (e) { /* privat modus */ } }
 
@@ -1041,7 +1050,7 @@
     if (endre) {
       var visValg = $('[data-samtykke-valg]');
       if (visValg) {
-        visValg.textContent = valg === 'godta' ? 'Du har godtatt anonym statistikk.'
+        visValg.textContent = valg === 'godta' ? 'Du har godtatt statistikk og informasjonskapsler.'
           : valg === 'avvis' ? 'Du har avvist statistikk.' : 'Du har ikke valgt ennå.';
       }
       endre.addEventListener('click', function () {
@@ -1058,7 +1067,7 @@
     boks.setAttribute('aria-label', 'Informasjonskapsler og statistikk');
     boks.setAttribute('aria-live', 'polite');
     var tekst = el('p', 'cookie__tekst',
-      'Vil du hjelpe oss å telle besøk? Vi bruker anonym statistikk: ingen informasjonskapsler og ingen sporing på tvers av nettsteder. ');
+      'Vil du hjelpe oss å bli bedre? Sier du ja, bruker vi statistikk og informasjonskapsler fra Google for å se hvordan siden brukes. ');
     var mer = el('a', 'link', 'Les personvernerklæringen');
     mer.href = 'personvern#statistikk';
     tekst.appendChild(mer);
