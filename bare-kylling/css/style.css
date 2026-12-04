@@ -2318,28 +2318,81 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 .spill__ny-rekord { display: inline-flex; align-items: center; gap: .4rem; }
 .spill__ny-rekord .krone path:first-child { fill: var(--cream-hi, #FAF8F3); }
 
-/* Informasjonskapsler / samtykke. Vises til den besøkende har valgt. */
+/* Informasjonskapsler / samtykke. Liten, rolig boks nederst. Godta og
+   avslå er like synlige (Datatilsynet: avslag skal være like lett). */
 .cookie {
+  --cookie-gronn: #5E6B4E;
   position: fixed;
-  left: 1rem; right: 1rem; bottom: 1rem;
+  left: 1rem; right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 1000;
-  max-width: 680px;
+  max-width: 560px;
   margin-inline: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .8rem 1.25rem;
-  padding: 1rem 1.25rem;
-  background: var(--cream-hi);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  display: grid;
+  gap: .85rem;
+  padding: 1rem 1.1rem;
+  background: #F3F0E9;
   color: var(--ink);
-  border: 1px solid var(--beige);
+  border: 1px solid #E8E1D5;
   border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(17, 17, 15, .18);
+  box-shadow: 0 8px 24px rgba(17, 17, 15, .12);
 }
-.cookie__tekst { flex: 1 1 240px; margin: 0; font-size: .95rem; line-height: 1.5; }
-.cookie__knapper { display: flex; gap: .6rem; flex: 0 0 auto; }
-.cookie__knapp { min-height: 44px; padding: .55rem 1.1rem; font-size: .95rem; }
+.cookie__tekst { margin: 0; font-size: .92rem; line-height: 1.5; }
+.cookie__panel { display: grid; gap: .5rem; }
+.cookie__panel[hidden] { display: none; }
+.cookie__kat {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .65rem .8rem;
+  background: #E8E1D5;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.cookie__kat-tekst { display: grid; gap: .15rem; font-size: .88rem; line-height: 1.4; }
+.cookie__kat-tekst strong { font-size: .92rem; }
+.cookie__bryter {
+  appearance: none; -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 44px; height: 26px; margin: 0;
+  border-radius: 999px;
+  background: #CFC6B6;
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+}
+.cookie__bryter::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #FAF8F3;
+  box-shadow: 0 1px 2px rgba(0,0,0,.2);
+  transition: transform .2s;
+}
+.cookie__bryter:checked { background: var(--cookie-gronn); }
+.cookie__bryter:checked::after { transform: translateX(18px); }
+.cookie__bryter:disabled { opacity: .55; cursor: not-allowed; }
+.cookie__bryter:focus-visible { outline: 2px solid var(--cookie-gronn); outline-offset: 2px; }
+.cookie__knapper { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cookie__knapp {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  font: inherit; font-size: .92rem; font-weight: 600;
+  color: var(--cookie-gronn);
+  background: transparent;
+  border: 1.5px solid var(--cookie-gronn);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cookie__knapp:hover { background: rgba(94, 107, 78, .08); }
+.cookie__knapp--ja { color: #F3F0E9; background: var(--cookie-gronn); }
+.cookie__knapp--ja:hover { background: #4D5940; }
+.cookie__knapp--lenke { flex: 0 1 auto; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.cookie__knapp:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 480px) {
-  .cookie__knapper { width: 100%; }
-  .cookie__knapp { flex: 1; }
+  .cookie { left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); padding: .9rem; }
+  .cookie__knapp { flex: 1 1 45%; }
+  .cookie__knapp--lenke { flex-basis: 100%; }
+}
+.foot__cookie { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 }

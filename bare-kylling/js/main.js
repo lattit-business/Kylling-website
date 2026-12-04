@@ -435,6 +435,7 @@
           }
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
+          if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: form.closest('.launch--page') ? 'venteliste' : 'cta', side: location.pathname }); }
           ferdig('Du står på lista. Vi sender én SMS når kyllingen er klar.');
         })
         .catch(function (feil) {
@@ -1011,71 +1012,250 @@
   });
 
   /* ---------------------------------------------------------------------------
-     6. INFORMASJONSKAPSLER (samtykke)
-     Siden bruker Vercel Web Analytics for anonym besøksstatistikk: ingen
-     informasjonskapsler og ingen sporing på tvers av nettsteder. Vercel ser
-     IP-adressen et øyeblikk for å telle unike besøk (en hash som kastes
-     etter 24 timer), så banneret lover ikke «ingen personopplysninger».
-     Se personvern.html.
-     Statistikk-skriptet lastes først når den besøkende sier «Godta». Valget
-     huskes i nettleseren, så banneret vises bare én gang.
+     6. INFORMASJONSKAPSLER (samtykke), MÅLING OG KONVERTERINGER
+     Tre kategorier:
+       - Nødvendige: alltid på (valget selv, spillet). Ingen sporing.
+       - Statistikk: Vercel Web Analytics + Google Analytics 4 (via Google Tag
+         Manager GTM-P97VQR9W). Av som standard.
+       - Markedsføring: Googles annonsekapsler (ad_storage m.fl.). Av som standard.
+     Google-taggen lastes ALDRI før minst én valgfri kategori er godtatt.
+     Consent Mode v2 settes til «denied» i <head> på hver side, og oppdateres
+     her bare for kategoriene brukeren har sagt ja til.
+     Valget lagres i localStorage under NOKKEL og gjelder i 12 måneder, så
+     blir brukeren spurt på nytt. Trekkes samtykket, slettes Googles
+     informasjonskapsler og siden lastes på nytt uten taggene.
      --------------------------------------------------------------------------- */
   (function () {
-    var NOKKEL = 'bk-samtykke';
-    var valg = null;
-    try { valg = localStorage.getItem(NOKKEL); } catch (e) { valg = null; }
+    var NOKKEL = 'bk-samtykke-3';
+    var VERSJON = 3;
+    var GYLDIG_MS = 365 * 24 * 60 * 60 * 1000;
+    var GTM_ID = 'GTM-P97VQR9W';
 
-    function lastStatistikk() {
-      if (document.getElementById('bk-analyse')) { return; }
-      var s = document.createElement('script');
-      s.id = 'bk-analyse';
-      s.defer = true;
-      s.src = '/_vercel/insights/script.js';
-      document.head.appendChild(s);
+    function lesValg() {
+      try {
+        var v = JSON.parse(localStorage.getItem(NOKKEL) || 'null');
+        if (!v || v.v !== VERSJON || !v.tid) { return null; }
+        if (Date.now() - new Date(v.tid).getTime() > GYLDIG_MS) { return null; }
+        return { statistikk: v.statistikk === true, markedsforing: v.markedsforing === true, tid: v.tid };
+      } catch (e) { return null; }
     }
-    function husk(svar) { try { localStorage.setItem(NOKKEL, svar); } catch (e) { /* privat modus */ } }
+    function lagreValg(statistikk, markedsforing) {
+      var v = { v: VERSJON, statistikk: !!statistikk, markedsforing: !!markedsforing, tid: new Date().toISOString() };
+      try {
+        localStorage.setItem(NOKKEL, JSON.stringify(v));
+        localStorage.removeItem('bk-samtykke');
+        localStorage.removeItem('bk-samtykke-2');
+      } catch (e) { /* privat modus: valget gjelder bare denne sidevisningen */ }
+      return v;
+    }
 
-    /* «Endre valget» på personvernsiden: glemmer valget og viser banneret
-       på nytt. Å trekke samtykket skal være like lett som å gi det. */
-    var endre = $('[data-samtykke-endre]');
-    if (endre) {
-      var visValg = $('[data-samtykke-valg]');
-      if (visValg) {
-        visValg.textContent = valg === 'godta' ? 'Du har godtatt anonym statistikk.'
-          : valg === 'avvis' ? 'Du har avvist statistikk.' : 'Du har ikke valgt ennå.';
+    var valg = lesValg();
+    var lastet = { vercel: false, gtm: false };
+
+    function gtagSikker() { if (typeof window.gtag === 'function') { window.gtag.apply(null, arguments); } }
+
+    function aktiver(v) {
+      if (!v || (!v.statistikk && !v.markedsforing)) { return; }
+      var tilstand = {
+        analytics_storage: v.statistikk ? 'granted' : 'denied',
+        ad_storage: v.markedsforing ? 'granted' : 'denied',
+        ad_user_data: v.markedsforing ? 'granted' : 'denied',
+        ad_personalization: v.markedsforing ? 'granted' : 'denied'
+      };
+      /* GTM bruker den FØRSTE «consent default» i køen når første sidevisning
+         sendes, og ser ikke en senere «update» tidsnok (testet: page_view fikk
+         gcs=G100). Før gtm.js er lastet har ingen lest køen, så vi bytter
+         standardverdien i <head> ut med brukerens faktiske valg. */
+      if (!lastet.gtm && window.dataLayer) {
+        for (var i = 0; i < window.dataLayer.length; i++) {
+          var d = window.dataLayer[i];
+          if (d && d[0] === 'consent' && d[1] === 'default') { d[2] = tilstand; }
+        }
       }
-      endre.addEventListener('click', function () {
-        try { localStorage.setItem(NOKKEL, ''); } catch (e) { /* privat modus */ }
-        location.reload();
+      gtagSikker('consent', 'update', tilstand);
+      if (v.statistikk && !lastet.vercel) {
+        lastet.vercel = true;
+        var s = document.createElement('script');
+        s.id = 'bk-analyse';
+        s.defer = true;
+        s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      }
+      /* Google-taggen kjører bare med statistikk-samtykke. Da sender ikke GA4
+         heller «cookieløse» ping når brukeren har sagt nei til statistikk. */
+      if (v.statistikk && !lastet.gtm) {
+        lastet.gtm = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+        document.head.appendChild(g);
+      }
+    }
+
+    /* Sletter Googles analyse- og annonsekapsler for dette domenet. */
+    function slettGoogleKapsler() {
+      var vert = location.hostname;
+      var domener = ['', vert, '.' + vert, '.' + vert.split('.').slice(-2).join('.')];
+      document.cookie.split(';').forEach(function (c) {
+        var navn = c.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat|_gcl|_gac|_gtm|FPID|FPLC)/.test(navn)) { return; }
+        domener.forEach(function (d) {
+          document.cookie = navn + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
       });
     }
 
-    if (valg === 'godta') { lastStatistikk(); return; }
-    if (valg === 'avvis') { return; }
+    /* Konverteringer: sendes bare når statistikk er godtatt. Ingen
+       personopplysninger (aldri telefonnummer eller e-post) som parametere.
+       I GTM: lag en «Egendefinert hendelse»-utløser per navn og en GA4-hendelse. */
+    window.bkMaal = function (navn, parametre) {
+      if (!valg || !valg.statistikk) { return; }
+      var data = { event: navn };
+      for (var k in (parametre || {})) { if (Object.prototype.hasOwnProperty.call(parametre, k)) { data[k] = parametre[k]; } }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(data);
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) { return; }
+      var href = a.getAttribute('href') || '';
+      var klasser = (a.className || '').trim().split(/\s+/); var plassering = klasser[klasser.length - 1] || 'lenke';
+      if (/^venteliste(\?|#|$)/.test(href) || /^\/venteliste(\?|#|$)/.test(href)) {
+        window.bkMaal('venteliste_klikk', { plassering: plassering, side: location.pathname });
+      } else if (href.indexOf('mailto:') === 0) {
+        window.bkMaal('kontakt_epost_klikk', { plassering: plassering, side: location.pathname });
+      } else if (/tiktok\.com|instagram\.com/.test(href)) {
+        window.bkMaal('sosiale_medier_klikk', { nettverk: /tiktok/.test(href) ? 'tiktok' : 'instagram', side: location.pathname });
+      }
+    }, true);
 
-    var boks = el('div', 'cookie');
-    boks.setAttribute('role', 'dialog');
-    boks.setAttribute('aria-label', 'Informasjonskapsler og statistikk');
-    boks.setAttribute('aria-live', 'polite');
-    var tekst = el('p', 'cookie__tekst',
-      'Vil du hjelpe oss å telle besøk? Vi bruker anonym statistikk: ingen informasjonskapsler og ingen sporing på tvers av nettsteder. ');
-    var mer = el('a', 'link', 'Les personvernerklæringen');
-    mer.href = 'personvern#statistikk';
-    tekst.appendChild(mer);
-    tekst.appendChild(document.createTextNode('.'));
-    boks.appendChild(tekst);
+    /* QR-plakater: før brukeren har valgt, tar vi med utm-parameterne på
+       interne lenker (bare i adressen, ingenting lagres på enheten). Da
+       havner kampanjen riktig i GA4 selv om brukeren godtar på side to. */
+    (function () {
+      if (valg) { return; }
+      var q = new URLSearchParams(location.search);
+      var utm = new URLSearchParams();
+      q.forEach(function (verdi, navn) { if (/^utm_/.test(navn)) { utm.set(navn, verdi); } });
+      var tekst = utm.toString();
+      if (!tekst) { return; }
+      $$('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href');
+        if (!h || /^(https?:|mailto:|tel:|#|\/\/)/.test(h) || /\.(png|jpe?g|webp|svg|pdf)$/i.test(h)) { return; }
+        var deler = h.split('#');
+        deler[0] += (deler[0].indexOf('?') === -1 ? '?' : '&') + tekst;
+        a.setAttribute('href', deler.join('#'));
+      });
+    })();
 
-    var knapper = el('div', 'cookie__knapper');
-    var ja = el('button', 'btn btn--honey cookie__knapp', 'Godta');
-    var nei = el('button', 'btn btn--ghost cookie__knapp', 'Avvis');
-    ja.type = 'button';
-    nei.type = 'button';
-    function lukk() { if (boks.parentNode) { boks.parentNode.removeChild(boks); } }
-    ja.addEventListener('click', function () { husk('godta'); lastStatistikk(); lukk(); });
-    nei.addEventListener('click', function () { husk('avvis'); lukk(); });
-    knapper.appendChild(ja);
-    knapper.appendChild(nei);
-    boks.appendChild(knapper);
-    document.body.appendChild(boks);
+    /* ---------- Banneret ---------- */
+    var boks = null;
+
+    function bryterRad(id, tittel, beskrivelse, paa, laast) {
+      var rad = el('label', 'cookie__kat');
+      rad.setAttribute('for', id);
+      var boksInput = document.createElement('input');
+      boksInput.type = 'checkbox';
+      boksInput.id = id;
+      boksInput.className = 'cookie__bryter';
+      boksInput.checked = !!paa;
+      if (laast) { boksInput.disabled = true; boksInput.checked = true; }
+      var tekst = el('span', 'cookie__kat-tekst');
+      tekst.appendChild(el('strong', null, tittel));
+      tekst.appendChild(el('span', null, beskrivelse));
+      rad.appendChild(tekst);
+      rad.appendChild(boksInput);
+      return rad;
+    }
+
+    function lukk() { if (boks && boks.parentNode) { boks.parentNode.removeChild(boks); } boks = null; }
+
+    function bekreft(statistikk, markedsforing) {
+      var hadde = valg && (valg.statistikk || valg.markedsforing);
+      var trekker = hadde && ((valg.statistikk && !statistikk) || (valg.markedsforing && !markedsforing));
+      valg = lagreValg(statistikk, markedsforing);
+      lukk();
+      if (trekker) {
+        gtagSikker('consent', 'update', { analytics_storage: statistikk ? 'granted' : 'denied',
+          ad_storage: markedsforing ? 'granted' : 'denied', ad_user_data: markedsforing ? 'granted' : 'denied',
+          ad_personalization: markedsforing ? 'granted' : 'denied' });
+        slettGoogleKapsler();
+        location.reload();
+        return;
+      }
+      aktiver(valg);
+      oppdaterStatus();
+    }
+
+    function visBanner(aapneTilpass) {
+      lukk();
+      boks = el('section', 'cookie');
+      boks.setAttribute('role', 'region');
+      boks.setAttribute('aria-label', 'Valg for informasjonskapsler');
+
+      var tekst = el('p', 'cookie__tekst',
+        'Vi bruker nødvendig lagring for at siden skal virke. Med ditt ja bruker vi også statistikk fra Google og Vercel for å se hvordan siden brukes. ');
+      var mer = el('a', 'link', 'Les mer');
+      mer.href = 'personvern#informasjonskapsler';
+      tekst.appendChild(mer);
+      tekst.appendChild(document.createTextNode('.'));
+      boks.appendChild(tekst);
+
+      var panel = el('div', 'cookie__panel');
+      panel.id = 'cookie-panel';
+      panel.hidden = !aapneTilpass;
+      panel.appendChild(bryterRad('cookie-nodvendig', 'Nødvendige', 'Husker valget ditt og lagrer spillet. Alltid på.', true, true));
+      var stat = bryterRad('cookie-statistikk', 'Statistikk', 'Google Analytics og Vercel: hvilke sider som leses og hvor besøkende kommer fra.', valg && valg.statistikk);
+      var mark = bryterRad('cookie-markedsforing', 'Markedsføring', 'Googles informasjonskapsler for å måle annonser.', valg && valg.markedsforing);
+      panel.appendChild(stat);
+      panel.appendChild(mark);
+      boks.appendChild(panel);
+
+      var knapper = el('div', 'cookie__knapper');
+      var ja = el('button', 'cookie__knapp cookie__knapp--ja', 'Godta alle');
+      var nei = el('button', 'cookie__knapp', 'Avslå valgfrie');
+      var tilpass = el('button', 'cookie__knapp cookie__knapp--lenke', aapneTilpass ? 'Lagre valg' : 'Tilpass');
+      [ja, nei, tilpass].forEach(function (b) { b.type = 'button'; });
+      tilpass.setAttribute('aria-controls', 'cookie-panel');
+      tilpass.setAttribute('aria-expanded', String(!!aapneTilpass));
+
+      ja.addEventListener('click', function () { bekreft(true, true); });
+      nei.addEventListener('click', function () { bekreft(false, false); });
+      tilpass.addEventListener('click', function () {
+        if (panel.hidden) {
+          panel.hidden = false;
+          tilpass.textContent = 'Lagre valg';
+          tilpass.setAttribute('aria-expanded', 'true');
+          $('#cookie-statistikk', panel).focus();
+          return;
+        }
+        bekreft($('#cookie-statistikk', panel).checked, $('#cookie-markedsforing', panel).checked);
+      });
+      knapper.appendChild(ja);
+      knapper.appendChild(nei);
+      knapper.appendChild(tilpass);
+      boks.appendChild(knapper);
+      document.body.appendChild(boks);
+    }
+
+    /* Status og «Endre valget» (personvernsiden og footeren på alle sider). */
+    function oppdaterStatus() {
+      $$('[data-samtykke-valg]').forEach(function (p) {
+        if (!valg) { p.textContent = 'Du har ikke valgt ennå.'; return; }
+        var deler = [];
+        deler.push('Statistikk: ' + (valg.statistikk ? 'på' : 'av'));
+        deler.push('Markedsføring: ' + (valg.markedsforing ? 'på' : 'av'));
+        p.textContent = deler.join('. ') + '. Valgt ' + new Date(valg.tid).toLocaleDateString('nb-NO') + '.';
+      });
+    }
+    $$('[data-samtykke-endre]').forEach(function (knapp) {
+      knapp.addEventListener('click', function () { visBanner(true); });
+    });
+    oppdaterStatus();
+
+    if (valg) { aktiver(valg); return; }
+    visBanner(false);
   })();
 })();
