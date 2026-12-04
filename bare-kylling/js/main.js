@@ -1021,7 +1021,7 @@
      huskes i nettleseren, så banneret vises bare én gang.
      --------------------------------------------------------------------------- */
   (function () {
-    var NOKKEL = 'bk-samtykke';
+    var NOKKEL = 'bk-samtykke-2'; /* nytt navn: de som godtok anonym statistikk før Google-taggen, blir spurt på nytt */
     var valg = null;
     try { valg = localStorage.getItem(NOKKEL); } catch (e) { valg = null; }
 
