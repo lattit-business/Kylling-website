@@ -49,7 +49,7 @@ window.BK = {
     butikkAktiv: false,
     cta: {
       medButikk: { tekst: 'Se hvor du får kjøpt den', href: 'faq#kjop' },
-      utenButikk: { tekst: 'Få beskjed ved lansering', href: 'venteliste' }
+      utenButikk: { tekst: 'Sikre plass i Drop 1', href: 'venteliste' }
     }
   },
 

@@ -389,7 +389,7 @@ body.meny-apen .sticky-cta { display: none; }
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "media" "stats" "cta";
+  grid-template-areas: "copy" "cta" "media" "stats";
   column-gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 .hero__copy  { grid-area: copy; }
@@ -1142,7 +1142,23 @@ body.meny-apen .sticky-cta { display: none; }
 .form__status.is-ok { color: var(--ink); }
 .form__status.is-info { color: var(--ink-soft); font-weight: 600; }
 .form__status a { text-decoration: underline; text-underline-offset: 3px; }
-.form.is-done .form__row, .form.is-done .form__fine, .form.is-done .form__samtykke { display: none; }
+.form.is-done .form__row, .form.is-done .form__fine, .form.is-done /* Drop 1-skjemaet: +47 står fast i feltet, og knappen står ved siden av fra 560 px */
+.form__tlf { position: relative; display: block; }
+.form__prefix {
+  position: absolute; left: 1.3rem; top: 50%; transform: translateY(-50%);
+  font-weight: 800; color: var(--ink); pointer-events: none;
+}
+.form__tlf .form__input { padding-left: 3.7rem; font-weight: 700; letter-spacing: .02em; }
+.hero__drop { flex-basis: 100%; margin: 0; font-weight: 700; font-size: 1.02rem; max-width: 40ch; }
+.hero__cta .form { flex-basis: 100%; }
+.hero__cta .form__fine { color: var(--ink); }
+.drop-nudge {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem;
+  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+.drop-nudge span { font-weight: 600; max-width: 42ch; }
+
+.form__samtykke { display: none; }
 /* Samtykke til SMS: uforhåndskrysset, må krysses av før påmelding */
 .form__samtykke {
   display: flex; align-items: flex-start; gap: .7rem;
@@ -2217,8 +2233,8 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
     grid-template-areas:
       "copy  media"
-      "stats media"
-      "cta   media";
+      "cta   media"
+      "stats media";
     grid-template-rows: auto auto 1fr;
     align-items: start;
   }

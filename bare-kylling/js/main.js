@@ -327,21 +327,35 @@
      Uten konfigurert endepunkt lagres ingenting. Da sier siden det før folk
      rekker å skrive inn adressen – ikke etterpå.
      --------------------------------------------------------------------------- */
-  var form = $('#venteliste');
-  if (form) {
-    var input = $('#telefon', form);
-    var felle = $('#nettside', form);
-    var samtykke = $('#samtykke', form);
-    var status = $('#form-status', form);
-    var knapp = $('button[type="submit"]', form);
+  /* Flere skjemaer kan stå på samme side (heroen og båndet nederst). Alle har
+     data-venteliste, og alt slås opp inne i hvert skjema, ikke på id. Samtykket
+     gis ved å trykke på knappen: teksten rett ved knappen sier at man da får én
+     SMS når Drop 1 åpner (markedsføringsloven § 15). Serveren krever fortsatt
+     samtykke: true og lagrer versjonen av samtykketeksten. */
+  var gyldigTlf = function (v) {
     /* Norsk mobilnummer: 8 siffer som starter på 4 eller 9, med eller uten
        +47/0047. Samme regel som normaliserTelefon i api/venteliste.js. */
-    var gyldig = function (v) {
-      var s = v.replace(/[\s\-.()]/g, '');
-      if (s.indexOf('+47') === 0) { s = s.slice(3); } else if (s.indexOf('0047') === 0) { s = s.slice(4); }
-      return /^[49]\d{7}$/.test(s);
-    };
-    var koblet = !!CFG.ventelisteEndepunkt;
+    var s = v.replace(/[\s\-.()]/g, '');
+    if (s.indexOf('+47') === 0) { s = s.slice(3); } else if (s.indexOf('0047') === 0) { s = s.slice(4); }
+    return /^[49]\d{7}$/.test(s);
+  };
+  /* 12345678 blir 123 45 678 mens man skriver. +47 og annet får stå urørt. */
+  var formaterTlf = function (v) {
+    if (/[^\d\s]/.test(v)) { return v; }
+    var d = v.replace(/\D/g, '').slice(0, 8);
+    if (d.length <= 3) { return d; }
+    if (d.length <= 5) { return d.slice(0, 3) + ' ' + d.slice(3); }
+    return d.slice(0, 3) + ' ' + d.slice(3, 5) + ' ' + d.slice(5);
+  };
+  var koblet = !!CFG.ventelisteEndepunkt;
+
+  $$('form[data-venteliste]').forEach(function (form) {
+    var input = $('input[name="telefon"]', form);
+    var felle = $('input[name="nettside"]', form);
+    var status = $('.form__status', form);
+    var knapp = $('button[type="submit"]', form);
+    var kilde = form.getAttribute('data-kilde') || 'cta';
+    var startet = false;
 
     function si(tekst, type, html) {
       status.className = 'form__status is-' + type;
@@ -357,24 +371,18 @@
     }
 
     if (!koblet) {
-      var lead = $('.launch__lead');
       var notice = el('div', 'form__notice');
       if (CFG.kontaktEpost) {
         notice.innerHTML = 'Skjemaet er ikke koblet til ennå. Send en e-post til <a href="mailto:' + CFG.kontaktEpost +
           '?subject=Sett%20meg%20p%C3%A5%20lista">' + CFG.kontaktEpost + '</a> med mobilnummeret ditt, så legger vi deg på lista manuelt.';
       } else {
-        if (lead) {
-          lead.textContent = 'Første batch er under arbeid. Påmeldingen åpner om kort tid – da kan du legge igjen ' +
-            'mobilnummeret ditt her og få beskjed først når kyllingen er klar.';
-        }
-        notice.appendChild(el('p', null, 'Fram til da kan du se hvor langt vi er kommet med resept, produksjon og lansering.'));
+        notice.appendChild(el('p', null, 'Påmeldingen åpner om kort tid. Fram til da kan du se hvor langt vi er kommet.'));
         var lenke = el('a', 'btn btn--ink', 'Se status på Om oss');
         lenke.href = 'om-oss#status';
         notice.appendChild(lenke);
       }
       $('.form__row', form).hidden = true;
       $('.form__fine', form).hidden = true;
-      if (samtykke) { samtykke.closest('.form__samtykke').hidden = true; }
       form.appendChild(notice);
       if (DEV) {
         form.appendChild(unverifiedBox(
@@ -384,33 +392,28 @@
       }
     }
 
+    input.addEventListener('focus', function () {
+      if (startet) { return; }
+      startet = true;
+      if (window.bkMaal) { window.bkMaal('venteliste_start', { skjema: kilde, side: location.pathname }); }
+    });
+
     input.addEventListener('input', function () {
+      var f = formaterTlf(input.value);
+      if (f !== input.value) { input.value = f; }
       input.removeAttribute('aria-invalid');
       if (status.classList.contains('is-error')) { si('', 'info'); }
     });
-    if (samtykke) {
-      samtykke.addEventListener('change', function () {
-        samtykke.removeAttribute('aria-invalid');
-        if (samtykke.checked && status.classList.contains('is-error')) { si('', 'info'); }
-      });
-    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!koblet) { return; }
       var verdi = input.value.trim();
 
-      if (!gyldig(verdi)) {
+      if (!gyldigTlf(verdi)) {
         input.setAttribute('aria-invalid', 'true');
         si('Skriv inn et norsk mobilnummer med 8 siffer, for eksempel 912 34 567.', 'error');
         input.focus();
-        return;
-      }
-
-      /* Samtykke kreves (markedsføringsloven § 15). Serveren sjekker det også. */
-      if (!samtykke || !samtykke.checked) {
-        if (samtykke) { samtykke.setAttribute('aria-invalid', 'true'); samtykke.focus(); }
-        si('Kryss av for at du vil få SMS-en ved lansering, så setter vi deg på lista.', 'error');
         return;
       }
 
@@ -423,28 +426,19 @@
         body: JSON.stringify({
           telefon: verdi,
           samtykke: true,
-          kilde: form.closest('.launch--page') ? 'venteliste' : 'cta',
+          kilde: kilde,
           nettside: felle ? felle.value : ''
         })
       })
         .then(function (r) {
-          if (r.status === 400) {
-            return r.json().catch(function () { return {}; }).then(function (d) {
-              throw new Error(d && d.feil === 'samtykke-mangler' ? 'samtykke' : 'ugyldig');
-            });
-          }
+          if (r.status === 400) { throw new Error('ugyldig'); }
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
-          if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: form.closest('.launch--page') ? 'venteliste' : 'cta', side: location.pathname }); }
-          ferdig('Du står på lista. Vi sender én SMS når kyllingen er klar.');
+          if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
+          ferdig('Du har plass på Drop 1-lista. Vi sender én SMS når Drop 1 åpner.');
         })
         .catch(function (feil) {
           knapp.disabled = false;
-          if (feil.message === 'samtykke') {
-            if (samtykke) { samtykke.setAttribute('aria-invalid', 'true'); samtykke.focus(); }
-            si('Kryss av for at du vil få SMS-en ved lansering, så setter vi deg på lista.', 'error');
-            return;
-          }
           if (feil.message === 'ugyldig') {
             input.setAttribute('aria-invalid', 'true');
             si('Nummeret ser ikke riktig ut. Skriv inn et norsk mobilnummer med 8 siffer.', 'error');
@@ -458,6 +452,21 @@
             ? ' Eller send e-post til <a href="mailto:' + CFG.kontaktEpost + '">' + CFG.kontaktEpost + '</a>.'
             : ''), 'error', true);
         });
+    });
+  });
+
+  /* Lenker til #drop1 (og den faste knappen på forsiden) ruller til skjemaet
+     i heroen og setter markøren i feltet, i stedet for å bytte side. */
+  var drop1 = $('#drop1');
+  if (drop1) {
+    $$('.sticky-cta').forEach(function (a) { a.setAttribute('href', '#drop1'); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#drop1"]');
+      if (!a) { return; }
+      e.preventDefault();
+      drop1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var felt = $('input[name="telefon"]', drop1);
+      if (felt) { setTimeout(function () { felt.focus({ preventScroll: true }); }, 450); }
     });
   }
 

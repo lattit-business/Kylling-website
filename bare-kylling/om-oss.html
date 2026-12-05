@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261109a" />
+<link rel="stylesheet" href="css/style.css?v=20261205a" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -53,9 +53,9 @@
      INFOSTRIPE – bytt tekst når produktet lanseres
      ============================================================ -->
 <a class="topbar" href="venteliste">
-  <span class="topbar__tag">Kommer snart</span>
-  <span class="topbar__text">Bare Kylling er ikke i salg ennå.</span>
-  <span class="topbar__link">Få beskjed ved lansering</span>
+  <span class="topbar__tag">Drop 1 kommer snart</span>
+  <span class="topbar__text">De som står på lista, får kjøpe først.</span>
+  <span class="topbar__link">Sikre plass</span>
 </a>
 
 <!-- ============================================================
@@ -89,7 +89,7 @@
     </nav>
 
     <div class="nav__end">
-      <a class="btn btn--ink nav__cta" href="venteliste">Få beskjed ved lansering</a>
+      <a class="btn btn--ink nav__cta" href="venteliste">Sikre plass i Drop 1</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="meny" aria-label="Åpne meny">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
@@ -106,7 +106,7 @@
     <a href="om-oss" aria-current="page">Om oss</a>
     <a href="faq">Spørsmål og svar</a>
     <a href="spill">Bare spill</a>
-    <a class="btn btn--honey menu__cta" href="venteliste">Få beskjed ved lansering</a>
+    <a class="btn btn--honey menu__cta" href="venteliste">Sikre plass i Drop 1</a>
     <p class="menu__foot">Ekte mat. Ekte protein.</p>
   </nav>
 </div>
@@ -176,7 +176,7 @@
     </dl>
 
     <div class="about__foot">
-      <a class="btn btn--ink" href="venteliste">Få beskjed ved lansering</a>
+      <a class="btn btn--ink" href="venteliste">Sikre plass i Drop 1</a>
       <a class="btn btn--ghost" href="smakene">Se smakene</a>
     </div>
   </div>
@@ -356,28 +356,26 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første batch er under arbeid. Legg igjen mobilnummeret ditt, så får du
-        én SMS når Bare Kylling er klar – og hvor du får tak i den.
+        Første drop er under arbeid. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner. De som står på lista, får kjøpe før alle andre.
       </p>
 
-      <form class="form" id="venteliste" novalidate>
+      <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
-          <input class="form__input" id="telefon" name="telefon" type="tel" inputmode="tel"
-                 autocomplete="tel" placeholder="Mobilnummer (8 siffer)" maxlength="20" required
-                 aria-describedby="form-status" />
-          <button class="btn btn--ink btn--lg" type="submit">Sett meg på lista</button>
+          <span class="form__tlf">
+            <span class="form__prefix" aria-hidden="true">+47</span>
+            <input class="form__input" id="telefon" name="telefon" type="tel" inputmode="numeric"
+                   autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
+                   aria-describedby="form-fine form-status" />
+          </span>
+          <button class="btn btn--ink btn--lg" type="submit">Sikre plass i Drop 1</button>
         </div>
         <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
         <div class="form__hp" aria-hidden="true">
           <label for="nettside">La dette feltet stå tomt</label>
           <input id="nettside" name="nettside" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <label class="form__samtykke">
-          <input class="form__boks" id="samtykke" name="samtykke" type="checkbox" required />
-          <span>Ja, send meg én SMS når Bare Kylling lanserer. Jeg kan trekke samtykket når som helst. Les <a class="link" href="personvern">personvernerklæringen</a>.</span>
-        </label>
-        <p class="form__fine">Bare én SMS om lanseringen – ingenting mer. Nummeret selges ikke og deles ikke med andre.</p>
+        <p class="form__fine" id="form-fine">Én SMS når Drop 1 åpner. Ingen spam, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -448,9 +446,9 @@
 </footer>
 <!-- BK:FELLES bunn END -->
 
-<a class="sticky-cta" href="venteliste">Få beskjed ved lansering</a>
+<a class="sticky-cta" href="venteliste">Sikre plass i Drop 1</a>
 
-<script src="js/content.js?v=20261109a"></script>
-<script src="js/main.js?v=20261109a"></script>
+<script src="js/content.js?v=20261205a"></script>
+<script src="js/main.js?v=20261205a"></script>
 </body>
 </html>
