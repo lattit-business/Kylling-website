@@ -1151,7 +1151,65 @@ body.meny-apen .sticky-cta { display: none; }
   font-weight: 800; color: var(--ink); pointer-events: none;
 }
 .form__tlf .form__input { padding-left: 3.7rem; font-weight: 700; letter-spacing: .02em; }
-.hero__drop { flex-basis: 100%; margin: 0; font-weight: 700; font-size: 1.02rem; max-width: 40ch; }
+.hero__drop {
+  flex-basis: 100%; margin: 0; max-width: 30rem;
+  background: var(--ink); color: var(--cream);
+  border-radius: var(--r); padding: .9rem 1.1rem;
+  font-size: 1.08rem; line-height: 1.4; font-weight: 600;
+}
+.hero__drop b { color: var(--honey); font-weight: 800; }
+.hero__drop-tag {
+  display: inline-block; margin-right: .3rem; padding: .1rem .6rem;
+  background: var(--honey); color: var(--ink); border-radius: var(--pill);
+  font-family: var(--display); font-weight: 900; font-stretch: 82%; letter-spacing: .02em;
+}
+/* På PC står Drop 1 som et stort merke i det tomme feltet over pakkene */
+.drop-badge { display: none; }
+@media (min-width: 768px) {
+  .hero__drop { display: none; }
+  .drop-badge {
+    display: grid; gap: .35rem; justify-items: start;
+    position: absolute; z-index: 3;
+    top: clamp(.5rem, 3vw, 2.5rem); right: calc(var(--bleed) + 1rem);
+    max-width: 19rem; padding: 1.3rem 1.5rem 1.4rem;
+    background: var(--ink); color: var(--cream);
+    border-radius: 22px; transform: rotate(2.5deg);
+    box-shadow: 0 14px 0 -4px rgba(17, 17, 15, .18);
+    transition: transform .3s var(--ease-ut);
+  }
+  .drop-badge:hover { transform: rotate(0deg) translateY(-2px); }
+  .drop-badge:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+}
+.drop-badge__tag {
+  padding: .15rem .7rem; background: var(--honey); color: var(--ink); border-radius: var(--pill);
+  font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: .95rem; letter-spacing: .04em;
+}
+.drop-badge__h {
+  font-family: var(--display); font-weight: 900; font-stretch: 75%;
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: .95; letter-spacing: -.02em;
+}
+.drop-badge__p { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.drop-badge__lenke {
+  margin-top: .3rem; font-weight: 800; color: var(--honey);
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+
+/* HVA ER BARE KYLLING – tre steg med prototypebilder */
+.hva__head { display: grid; gap: .4rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+.hva__head .display { font-size: var(--fs-h2); }
+.hva__steg { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.6rem, 3vw, 2.2rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .hva__steg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hva__kort { display: grid; align-content: start; gap: .7rem; }
+.hva__kort p { max-width: 38ch; }
+.hva__pic { aspect-ratio: 4 / 5; margin-bottom: .3rem; }
+.hva__merke {
+  position: absolute; left: .8rem; bottom: .8rem;
+  padding: .35rem .8rem; border-radius: var(--pill);
+  background: var(--cream-hi); color: var(--ink); font-weight: 800; font-size: .88rem;
+}
+.hva__kort:first-child .hva__merke { background: var(--paprika-surface); color: var(--cream); }
+.hva__h3 { font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.01em; }
+.hva__note { margin-top: clamp(1.4rem, 3vw, 2rem); font-size: .92rem; color: var(--ink-soft); max-width: 60ch; }
 .hero__cta .form { flex-basis: 100%; }
 .hero__cta .form__fine { color: var(--ink); }
 .drop-nudge {
