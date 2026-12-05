@@ -54,7 +54,7 @@
      ============================================================ -->
 <a class="topbar" href="venteliste">
   <span class="topbar__tag">Drop 1 kommer snart</span>
-  <span class="topbar__text">Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span>
+  <span class="topbar__text">Lista får kjøpe først. 3 vinnere får 10 gratis pakker hver.</span>
   <span class="topbar__link">Sikre plass</span>
 </a>
 
@@ -359,10 +359,14 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første drop blir lite. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen av 10 gratis pakker.
+        Drop 1 har bare 100 plasser. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen der 3 vinnere får 10 gratis pakker hver.
       </p>
 
       <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
+        <div class="form__plasser" data-plasser hidden>
+          <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
+          <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+        </div>
         <fieldset class="form__smak">
           <legend class="form__smak-h">Hvilken vil du smake først?</legend>
           <div class="form__smak-valg">

@@ -349,6 +349,38 @@
   };
   var koblet = !!CFG.ventelisteEndepunkt;
 
+  /* Plasser igjen på Drop 1: ekte tall fra ventelista (GET api/venteliste).
+     Feiler hentingen, vises ingen bar, aldri et oppdiktet tall. */
+  var plassAntall = null;
+  var PLASSER = CFG.drop1Plasser || 100;
+  function visPlasser() {
+    if (plassAntall === null) { return; }
+    var igjen = Math.max(0, PLASSER - plassAntall);
+    var andel = Math.min(100, Math.round(plassAntall / PLASSER * 100));
+    $$('[data-plasser]').forEach(function (c) {
+      var tall = $('[data-plasser-igjen]', c);
+      var tekst = $('[data-plasser-tekst]', c);
+      var fyll = $('[data-plasser-fyll]', c);
+      if (igjen > 0) {
+        if (tall) { tall.textContent = igjen; }
+        if (tekst) { tekst.textContent = tall ? 'av ' + PLASSER + ' plasser igjen' : igjen + ' av ' + PLASSER + ' plasser igjen på Drop 1'; }
+      } else {
+        if (tall) { tall.textContent = ''; }
+        if (tekst) { tekst.textContent = 'Drop 1 er full. Meld deg på, så får du plass på Drop 2.'; }
+      }
+      if (fyll) { fyll.style.width = Math.max(andel, 3) + '%'; }
+      c.hidden = false;
+    });
+  }
+  if (koblet && $('[data-plasser]') && window.fetch) {
+    fetch(CFG.ventelisteEndepunkt, { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && typeof d.antall === 'number') { plassAntall = d.antall; visPlasser(); }
+      })
+      .catch(function () {});
+  }
+
   $$('form[data-venteliste]').forEach(function (form) {
     var input = $('input[name="telefon"]', form);
     var felle = $('input[name="nettside"]', form);
@@ -453,7 +485,8 @@
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
           if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
-          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen av 10 gratis pakker. Vi sender én SMS når Drop 1 åpner.');
+          if (plassAntall !== null) { plassAntall += 1; visPlasser(); }
+          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen der 3 vinnere får 10 gratis pakker hver. Vi sender én SMS når Drop 1 åpner.');
         })
         .catch(function (feil) {
           knapp.disabled = false;

@@ -16,6 +16,9 @@ global.fetch = async (url, opts) => {
   kall.push({ url, opts });
   if (url.includes('/rest/v1/venteliste')) {
     if (supabaseNede) { return { ok: false, status: 500, text: async () => 'nede' }; }
+    if (opts.method === 'HEAD') {
+      return { ok: true, status: 200, headers: { get: (k) => (k === 'content-range' ? '0-0/' + rader.size : null) }, text: async () => '' };
+    }
     if (opts.method === 'DELETE') {
       const nr = decodeURIComponent(url.split('telefon=eq.')[1]);
       rader.delete(nr);
@@ -118,6 +121,10 @@ const ENV = { SUPABASE_URL: 'https://abc.supabase.co/', SUPABASE_SERVICE_ROLE_KE
   r = await kjor(fn, { body: { email: 'a@b.no' } });
   assert.strictEqual(r.status, 400, 'e-post godtas ikke lenger');
   r = await kjor(fn, { method: 'GET' });
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual(typeof r.data.antall, 'number', 'GET gir antall påmeldte');
+  assert.ok(!('telefon' in r.data), 'GET gir aldri ut numre');
+  r = await kjor(fn, { method: 'PUT' });
   assert.strictEqual(r.status, 405);
   r = await kjor(fn, { body: { samtykke: true, telefon: '91234567' }, headers: { origin: 'https://ond.example' } });
   assert.strictEqual(r.status, 403);

@@ -68,7 +68,7 @@
      ============================================================ -->
 <a class="topbar" href="venteliste">
   <span class="topbar__tag">Drop 1 kommer snart</span>
-  <span class="topbar__text">Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span>
+  <span class="topbar__text">Lista får kjøpe først. 3 vinnere får 10 gratis pakker hver.</span>
   <span class="topbar__link">Sikre plass</span>
 </a>
 
@@ -144,11 +144,19 @@
     </div>
 
     <a class="drop-badge" href="#drop1">
-        <span class="drop-badge__tag">Drop 1</span>
-        <span class="drop-badge__h">Smak først.</span>
-        <span class="drop-badge__p">Første drop blir lite. Lista kjøper først, og 10 gratis pakker trekkes blant dem.</span>
-        <span class="drop-badge__lenke">Sikre plassen din <span aria-hidden="true">→</span></span>
-      </a>
+      <span class="drop-badge__tag">Drop 1</span>
+      <span class="drop-badge__h">Smak først.</span>
+      <span class="drop-badge__premie">
+        <span class="drop-badge__vinn">Vinn</span>
+        <span class="drop-badge__antall">10 pakker</span>
+        <span class="drop-badge__vinnere">3 vinnere trekkes</span>
+      </span>
+      <span class="drop-badge__plasser" data-plasser hidden>
+        <span class="drop-badge__igjen"><b data-plasser-igjen></b> <span data-plasser-tekst></span></span>
+        <span class="plassbar plassbar--lys" aria-hidden="true"><i data-plasser-fyll></i></span>
+      </span>
+      <span class="drop-badge__lenke">Sikre plassen din <span aria-hidden="true">→</span></span>
+    </a>
 
     <div class="hero__media">
       <span class="hero__tilt">
@@ -193,8 +201,11 @@
     </dl>
 
     <div class="hero__cta" id="drop1">
-      <p class="hero__drop"><span class="hero__drop-tag">Drop 1</span> <b>Smak først.</b> Første drop blir lite. Lista får kjøpe før alle andre, og alle på lista er med i trekningen av 10 gratis pakker.</p>
       <form class="form form--drop" id="venteliste-hero" data-venteliste data-kilde="hero" novalidate>
+        <div class="form__plasser" data-plasser hidden>
+          <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
+          <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+        </div>
         <fieldset class="form__smak">
           <legend class="form__smak-h">Hvilken vil du smake først?</legend>
           <div class="form__smak-valg">
@@ -588,7 +599,7 @@
     </div>
     <p class="compare__hint" aria-hidden="true">Sveip sidelengs for å se hele tabellen.</p>
     <p class="note">Tallene er avrundede anslag. Kylling, lasagne, burger og pommes frites er regnet ut fra <a class="link" href="https://www.matvaretabellen.no/" rel="noopener">Matvaretabellen</a> (stekt kyllingfilet, frossen kjøpt lasagne, enkel hamburger og en porsjon pommes frites fra gatekjøkken). Proteinbaren er en typisk bar på 55 g, ut fra varedeklarasjonen. Bare Kyllings egne tall, målt i laboratorium, kommer når næringsanalysen er ferdig.</p>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. 3 vinnere får 10 gratis pakker hver.</span></p>
   </div>
 </section>
 
@@ -780,7 +791,7 @@
         </div>
       </article>
     </div>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. 3 vinnere får 10 gratis pakker hver.</span></p>
   </div>
 </section>
 
@@ -964,10 +975,14 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første drop blir lite. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen av 10 gratis pakker.
+        Drop 1 har bare 100 plasser. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen der 3 vinnere får 10 gratis pakker hver.
       </p>
 
       <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
+        <div class="form__plasser" data-plasser hidden>
+          <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
+          <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+        </div>
         <fieldset class="form__smak">
           <legend class="form__smak-h">Hvilken vil du smake først?</legend>
           <div class="form__smak-valg">

@@ -5,6 +5,9 @@
      → 200 { ok: true }                    nummeret står på lista (også om det sto der fra før)
      → 400 { feil: 'ugyldig-nummer' }       ikke et norsk mobilnummer
      → 400 { feil: 'samtykke-mangler' }     samtykkeboksen er ikke krysset av
+   GET  /api/venteliste
+     → 200 { antall }                      hvor mange som står på lista (bare tallet,
+                                            ingen numre), mellomlagret i 60 sekunder
    POST /api/venteliste { handling: 'avmeld', telefon, nettside? }
      → 200 { ok: true }                    nummeret er slettet (samme svar om det
                                             ikke sto på lista, så ingen kan sjekke
@@ -128,8 +131,25 @@ module.exports = async function venteliste(req, res) {
     return send(res, 503, { feil: 'ikke-koblet', hjelp: 'Supabase er ikke koblet til. Se «Venteliste (Supabase)» i README.md.' });
   }
 
+  /* Antall påmeldte til plass-baren. Bare et tall, aldri numre. */
+  if (req.method === 'GET') {
+    const h = { apikey: db.nokkel, Prefer: 'count=exact' };
+    if (db.nokkel.startsWith('eyJ')) { h.Authorization = 'Bearer ' + db.nokkel; }
+    try {
+      const svar = await fetch(`${db.url}/rest/v1/${TABELL}?select=telefon`, { method: 'HEAD', headers: h });
+      const omrade = svar.headers && svar.headers.get ? svar.headers.get('content-range') : '';
+      const antall = parseInt(String(omrade || '').split('/')[1], 10);
+      if (!svar.ok || isNaN(antall)) { return send(res, 502, { feil: 'telling' }); }
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      return send(res, 200, { antall });
+    } catch (e) {
+      console.error('venteliste: telling feilet', e);
+      return send(res, 502, { feil: 'telling' });
+    }
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return send(res, 405, { feil: 'metode' });
   }
 

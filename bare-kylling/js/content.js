@@ -31,6 +31,8 @@ window.BK = {
        README.md). Relativ adresse, så den treffer barekylling.no/api/venteliste.
        Så lenge denne er null lagres INGENTING, og siden sier det ærlig.        */
     ventelisteEndepunkt: 'api/venteliste',
+    /* Antall plasser på Drop 1. Baren viser ekte påmeldte mot dette tallet. */
+    drop1Plasser: 100,
 
     /* Ekte e-postadresse. Brukes i feilmeldingene til påmeldingsskjemaet.
        Lenken i footeren og kontaktseksjonen på forsiden står fast i HTML-en
