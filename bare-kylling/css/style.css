@@ -1167,30 +1167,32 @@ body.meny-apen .sticky-cta { display: none; }
 .drop-badge { display: none; }
 @media (min-width: 768px) {
   .hero__drop { display: none; }
+  .hero__grid { position: relative; }
   .drop-badge {
-    display: grid; gap: .35rem; justify-items: start;
-    position: absolute; z-index: 3;
-    top: clamp(.5rem, 3vw, 2.5rem); right: calc(var(--bleed) + 1rem);
-    max-width: 19rem; padding: 1.3rem 1.5rem 1.4rem;
+    display: grid; grid-template-columns: auto minmax(0, 13rem);
+    grid-template-areas: "tag p" "h lenke";
+    column-gap: 1.3rem; row-gap: .25rem; align-items: center; justify-items: start;
+    position: absolute; z-index: 3; top: 0; right: 0;
+    padding: 1rem 1.4rem 1.1rem;
     background: var(--ink); color: var(--cream);
-    border-radius: 22px; transform: rotate(2.5deg);
-    box-shadow: 0 14px 0 -4px rgba(17, 17, 15, .18);
+    border-radius: 22px; transform: rotate(1.5deg);
+    box-shadow: 0 12px 0 -4px rgba(17, 17, 15, .18);
     transition: transform .3s var(--ease-ut);
   }
   .drop-badge:hover { transform: rotate(0deg) translateY(-2px); }
   .drop-badge:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 }
 .drop-badge__tag {
-  padding: .15rem .7rem; background: var(--honey); color: var(--ink); border-radius: var(--pill);
+  grid-area: tag; padding: .15rem .7rem; background: var(--honey); color: var(--ink); border-radius: var(--pill);
   font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: .95rem; letter-spacing: .04em;
 }
 .drop-badge__h {
-  font-family: var(--display); font-weight: 900; font-stretch: 75%;
-  font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: .95; letter-spacing: -.02em;
+  grid-area: h; white-space: nowrap; font-family: var(--display); font-weight: 900; font-stretch: 75%;
+  font-size: clamp(2rem, 3vw, 2.8rem); line-height: .95; letter-spacing: -.02em;
 }
-.drop-badge__p { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.drop-badge__p { grid-area: p; align-self: end; font-size: .98rem; line-height: 1.35; font-weight: 600; }
 .drop-badge__lenke {
-  margin-top: .3rem; font-weight: 800; color: var(--honey);
+  grid-area: lenke; font-weight: 800; color: var(--honey);
   text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
 }
 
