@@ -68,7 +68,7 @@
      ============================================================ -->
 <a class="topbar" href="venteliste">
   <span class="topbar__tag">Drop 1 kommer snart</span>
-  <span class="topbar__text">De som står på lista, får kjøpe først.</span>
+  <span class="topbar__text">Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span>
   <span class="topbar__link">Sikre plass</span>
 </a>
 
@@ -145,9 +145,9 @@
 
     <a class="drop-badge" href="#drop1">
         <span class="drop-badge__tag">Drop 1</span>
-        <span class="drop-badge__h">Kommer snart</span>
-        <span class="drop-badge__p">Står du på lista, får du kjøpe først.</span>
-        <span class="drop-badge__lenke">Sikre plass <span aria-hidden="true">→</span></span>
+        <span class="drop-badge__h">Smak først.</span>
+        <span class="drop-badge__p">Første drop blir lite. Lista får kjøpe før alle andre, og alle på lista er med i trekningen av 10 gratis pakker.</span>
+        <span class="drop-badge__lenke">Sikre plassen din <span aria-hidden="true">→</span></span>
       </a>
 
     <div class="hero__media">
@@ -193,8 +193,17 @@
     </dl>
 
     <div class="hero__cta" id="drop1">
-      <p class="hero__drop"><span class="hero__drop-tag">Drop 1</span> <b>Kommer snart.</b> Står du på lista, får du kjøpe først.</p>
+      <p class="hero__drop"><span class="hero__drop-tag">Drop 1</span> <b>Smak først.</b> Første drop blir lite. Lista får kjøpe før alle andre, og alle på lista er med i trekningen av 10 gratis pakker.</p>
       <form class="form form--drop" id="venteliste-hero" data-venteliste data-kilde="hero" novalidate>
+        <fieldset class="form__smak">
+          <legend class="form__smak-h">Hvilken vil du smake først?</legend>
+          <div class="form__smak-valg">
+            <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
+            <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
+            <button class="smak-knapp" type="button" data-smak="begge" aria-pressed="false">Begge</button>
+          </div>
+        </fieldset>
+        <p class="form__steg2" aria-live="polite">Godt valg. Hvor skal vi sende SMS-en når Drop 1 åpner?</p>
         <div class="form__row">
           <label class="sr-only" for="telefon-hero">Mobilnummer</label>
           <span class="form__tlf">
@@ -203,14 +212,14 @@
                    autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
                    aria-describedby="form-fine-hero form-status-hero" />
           </span>
-          <button class="btn btn--ink btn--lg" type="submit">Sikre plass i Drop 1</button>
+          <button class="btn btn--ink btn--lg" type="submit">Sikre plassen min</button>
         </div>
         <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
         <div class="form__hp" aria-hidden="true">
           <label for="nettside-hero">La dette feltet stå tomt</label>
           <input id="nettside-hero" name="nettside" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <p class="form__fine" id="form-fine-hero">Én SMS når Drop 1 åpner. Ingen spam, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine-hero">Én SMS når Drop 1 åpner, ingenting annet. Nummeret deles aldri, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status-hero" role="status" aria-live="polite"></p>
       </form>
       <a class="btn btn--ghost" href="#smakene">Se de to smakene</a>
@@ -579,7 +588,7 @@
     </div>
     <p class="compare__hint" aria-hidden="true">Sveip sidelengs for å se hele tabellen.</p>
     <p class="note">Tallene er avrundede anslag. Kylling, lasagne, burger og pommes frites er regnet ut fra <a class="link" href="https://www.matvaretabellen.no/" rel="noopener">Matvaretabellen</a> (stekt kyllingfilet, frossen kjøpt lasagne, enkel hamburger og en porsjon pommes frites fra gatekjøkken). Proteinbaren er en typisk bar på 55 g, ut fra varedeklarasjonen. Bare Kyllings egne tall, målt i laboratorium, kommer når næringsanalysen er ferdig.</p>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Én SMS når Drop 1 åpner. Står du på lista, får du kjøpe først.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span></p>
   </div>
 </section>
 
@@ -771,7 +780,7 @@
         </div>
       </article>
     </div>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Én SMS når Drop 1 åpner. Står du på lista, får du kjøpe først.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span></p>
   </div>
 </section>
 
@@ -955,10 +964,19 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første drop er under arbeid. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner. De som står på lista, får kjøpe før alle andre.
+        Første drop blir lite. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen av 10 gratis pakker.
       </p>
 
       <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
+        <fieldset class="form__smak">
+          <legend class="form__smak-h">Hvilken vil du smake først?</legend>
+          <div class="form__smak-valg">
+            <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
+            <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
+            <button class="smak-knapp" type="button" data-smak="begge" aria-pressed="false">Begge</button>
+          </div>
+        </fieldset>
+        <p class="form__steg2" aria-live="polite">Godt valg. Hvor skal vi sende SMS-en når Drop 1 åpner?</p>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
           <span class="form__tlf">
@@ -967,14 +985,14 @@
                    autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
                    aria-describedby="form-fine form-status" />
           </span>
-          <button class="btn btn--ink btn--lg" type="submit">Sikre plass i Drop 1</button>
+          <button class="btn btn--ink btn--lg" type="submit">Sikre plassen min</button>
         </div>
         <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
         <div class="form__hp" aria-hidden="true">
           <label for="nettside">La dette feltet stå tomt</label>
           <input id="nettside" name="nettside" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <p class="form__fine" id="form-fine">Én SMS når Drop 1 åpner. Ingen spam, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine">Én SMS når Drop 1 åpner, ingenting annet. Nummeret deles aldri, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>

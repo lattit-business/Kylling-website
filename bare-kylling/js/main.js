@@ -356,6 +356,24 @@
     var knapp = $('button[type="submit"]', form);
     var kilde = form.getAttribute('data-kilde') || 'cta';
     var startet = false;
+    var smak = '';
+
+    /* Steg 1: velg smak. Et lite, morsomt ja før nummeret (micro-yes).
+       Valget sendes med i kilde-feltet, f.eks. «hero-paprika». */
+    var smakKnapper = $$('.smak-knapp', form);
+    if (smakKnapper.length && koblet) {
+      form.classList.add('form--steg');
+      smakKnapper.forEach(function (b) {
+        b.addEventListener('click', function () {
+          smak = b.getAttribute('data-smak');
+          smakKnapper.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          var forste = !form.classList.contains('har-smak');
+          form.classList.add('har-smak');
+          if (window.bkMaal) { window.bkMaal('venteliste_smak', { skjema: kilde, smak: smak, side: location.pathname }); }
+          if (forste) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); }
+        });
+      });
+    }
 
     function si(tekst, type, html) {
       status.className = 'form__status is-' + type;
@@ -426,7 +444,7 @@
         body: JSON.stringify({
           telefon: verdi,
           samtykke: true,
-          kilde: kilde,
+          kilde: smak ? kilde + '-' + smak : kilde,
           nettside: felle ? felle.value : ''
         })
       })
@@ -435,7 +453,7 @@
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
           if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
-          ferdig('Du har plass på Drop 1-lista. Vi sender én SMS når Drop 1 åpner.');
+          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen av 10 gratis pakker. Vi sender én SMS når Drop 1 åpner.');
         })
         .catch(function (feil) {
           knapp.disabled = false;
@@ -465,7 +483,8 @@
       if (!a) { return; }
       e.preventDefault();
       drop1.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var felt = $('input[name="telefon"]', drop1);
+      var steg = drop1.querySelector('.form--steg:not(.har-smak) .smak-knapp');
+      var felt = steg || $('input[name="telefon"]', drop1);
       if (felt) { setTimeout(function () { felt.focus({ preventScroll: true }); }, 450); }
     });
   }

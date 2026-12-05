@@ -54,7 +54,7 @@
      ============================================================ -->
 <a class="topbar" href="venteliste">
   <span class="topbar__tag">Drop 1 kommer snart</span>
-  <span class="topbar__text">De som står på lista, får kjøpe først.</span>
+  <span class="topbar__text">Lista får kjøpe først, og 10 gratis pakker trekkes blant dem.</span>
   <span class="topbar__link">Sikre plass</span>
 </a>
 
@@ -260,10 +260,19 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første drop er under arbeid. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner. De som står på lista, får kjøpe før alle andre.
+        Første drop blir lite. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen av 10 gratis pakker.
       </p>
 
       <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
+        <fieldset class="form__smak">
+          <legend class="form__smak-h">Hvilken vil du smake først?</legend>
+          <div class="form__smak-valg">
+            <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
+            <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
+            <button class="smak-knapp" type="button" data-smak="begge" aria-pressed="false">Begge</button>
+          </div>
+        </fieldset>
+        <p class="form__steg2" aria-live="polite">Godt valg. Hvor skal vi sende SMS-en når Drop 1 åpner?</p>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
           <span class="form__tlf">
@@ -272,14 +281,14 @@
                    autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
                    aria-describedby="form-fine form-status" />
           </span>
-          <button class="btn btn--ink btn--lg" type="submit">Sikre plass i Drop 1</button>
+          <button class="btn btn--ink btn--lg" type="submit">Sikre plassen min</button>
         </div>
         <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
         <div class="form__hp" aria-hidden="true">
           <label for="nettside">La dette feltet stå tomt</label>
           <input id="nettside" name="nettside" type="text" tabindex="-1" autocomplete="off" />
         </div>
-        <p class="form__fine" id="form-fine">Én SMS når Drop 1 åpner. Ingen spam, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine">Én SMS når Drop 1 åpner, ingenting annet. Nummeret deles aldri, og du kan melde deg av når du vil. Når du trykker på knappen, sier du ja til den SMS-en. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>

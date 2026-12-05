@@ -1196,6 +1196,28 @@ body.meny-apen .sticky-cta { display: none; }
   text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
 }
 
+/* Første steg i skjemaet: velg smak (et lite ja før nummeret) */
+.form__smak { border: 0; margin: 0 0 .9rem; padding: 0; min-width: 0; }
+.form__smak-h { padding: 0; margin-bottom: .6rem; font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: 1.45rem; line-height: 1.1; }
+.form__smak-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
+.smak-knapp {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 48px;
+  padding: .6rem 1.1rem; border: 2px solid var(--ink); border-radius: var(--pill);
+  background: var(--cream-hi); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer;
+  transition: transform .15s var(--ease-ut), background .15s var(--ease);
+}
+.smak-knapp:hover { transform: translateY(-2px); }
+.smak-knapp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.smak-knapp[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.form__steg2 { display: none; margin: 0 0 .6rem; font-weight: 800; }
+/* Med JavaScript vises nummerfeltet først når en smak er valgt. Uten JS vises alt. */
+.form--steg .form__row, .form--steg .form__fine { display: none; }
+.form--steg.har-smak .form__row { display: grid; }
+.form--steg.har-smak .form__fine { display: block; }
+.form--steg.har-smak .form__steg2 { display: block; }
+.anim .form--steg.har-smak .form__row { animation: inn-opp .4s var(--ease-ut) both; }
+.form.is-done .form__smak, .form.is-done .form__steg2 { display: none !important; }
+
 /* HVA ER BARE KYLLING – tre steg med prototypebilder */
 .hva__head { display: grid; gap: .4rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
 .hva__head .display { font-size: var(--fs-h2); }
