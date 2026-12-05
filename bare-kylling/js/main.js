@@ -486,7 +486,7 @@
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
           if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
           if (plassAntall !== null) { plassAntall += 1; visPlasser(); }
-          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen der 3 vinnere får 10 gratis pakker hver. Vi sender én SMS når Drop 1 åpner.');
+          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen der én vinner får 10 gratis pakker. Vi sender én SMS når Drop 1 åpner.');
         })
         .catch(function (feil) {
           knapp.disabled = false;
