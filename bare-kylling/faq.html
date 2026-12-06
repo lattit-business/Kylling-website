@@ -19,13 +19,13 @@
 <meta property="og:image" content="https://barekylling.no/images/og-bare-kylling.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="To pakker Bare Kylling – Original og Sweet Paprika – på en kjøkkenbenk med krydder." />
+<meta property="og:image:alt" content="To pakker Bare Kylling – Chili &amp; Lime og Salt &amp; Pepper – på en benk med lime, chili, havsalt og pepper." />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 120 120'%3E%3Crect x='-10' y='-10' width='120' height='120' rx='26' fill='%2311110F'/%3E%3Cg fill='none' stroke='%23F3F0E9' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M63.5 4c2.5-4 7.5-3 9 1.5 2.5-4 8-3 8.5 1.5 4-1.5 8 1.5 6.5 6 3 2.5 4.5 6 4.5 9.5l7.5 3.5-9 4.5'/%3E%3Cpath d='M90 30.5c-1 4.5-1.5 8-1.5 12.5v15.5C88.5 73.5 77 85 62.5 85h-16C32 85 20.5 73.5 20.5 59c0-1 0-2 .2-3'/%3E%3Cpath d='M21.5 61.5L2 56.5l19-12L1.5 29l25 4.5c12.5 2 24-.5 32-6.5 3.5-2.5 5.5-6.5 5.5-11'/%3E%3Cpath d='M39.5 84.5V97h-8.5M60.5 84.5V97h8.5'/%3E%3C/g%3E%3Ccircle cx='75.5' cy='18.5' r='3.4' fill='%23F3F0E9'/%3E%3C/svg%3E" />
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261109a" />
+<link rel="stylesheet" href="css/style.css?v=20261206c" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -53,9 +53,9 @@
      INFOSTRIPE – bytt tekst når produktet lanseres
      ============================================================ -->
 <a class="topbar" href="venteliste">
-  <span class="topbar__tag">Kommer snart</span>
-  <span class="topbar__text">Bare Kylling er ikke i salg ennå.</span>
-  <span class="topbar__link">Få beskjed ved lansering</span>
+  <span class="topbar__tag">Drop 1 kommer snart</span>
+  <span class="topbar__text">Lista får kjøpe først. Én vinner får 10 gratis pakker.</span>
+  <span class="topbar__link">Sikre plass</span>
 </a>
 
 <!-- ============================================================
@@ -89,7 +89,7 @@
     </nav>
 
     <div class="nav__end">
-      <a class="btn btn--ink nav__cta" href="venteliste">Få beskjed ved lansering</a>
+      <a class="btn btn--ink nav__cta" href="venteliste">Sikre plass i Drop 1</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="meny" aria-label="Åpne meny">
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
@@ -106,7 +106,7 @@
     <a href="om-oss">Om oss</a>
     <a href="faq" aria-current="page">Spørsmål og svar</a>
     <a href="spill">Bare spill</a>
-    <a class="btn btn--honey menu__cta" href="venteliste">Få beskjed ved lansering</a>
+    <a class="btn btn--honey menu__cta" href="venteliste">Sikre plass i Drop 1</a>
     <p class="menu__foot">Ekte mat. Ekte protein.</p>
   </nav>
 </div>
@@ -134,11 +134,11 @@
     <div class="faq__list">
       <details class="qa">
         <summary><span>Hva er Bare Kylling?</span></summary>
-        <div class="qa__body"><p>Ferdigstekt og ferdig krydret kyllingfilet i porsjonspakke på 150 g. Et mellommåltid du tar med deg og spiser rett fra pakken – naturens proteinbar, om du vil.</p></div>
+        <div class="qa__body"><p>Ferdigstekt og ferdig krydret kyllingfilet i porsjonspakke på 113 g. Et mellommåltid du tar med deg og spiser rett fra pakken – naturens proteinbar, om du vil.</p></div>
       </details>
       <details class="qa">
         <summary><span>Hvilke smaker finnes?</span></summary>
-        <div class="qa__body"><p>To: <strong>Original</strong> med salt, pepper og urter, og <strong>Sweet Paprika</strong>. Du kan lese om begge på <a href="smakene">smakssiden</a>.</p></div>
+        <div class="qa__body"><p>To: <strong>Salt &amp; Pepper</strong> med grovt havsalt og sort pepper, og <strong>Chili &amp; Lime</strong> med sterk chili og frisk lime. Du kan lese om begge på <a href="smakene">smakssiden</a>.</p></div>
       </details>
       <details class="qa">
         <summary><span>Må kyllingen varmes opp?</span></summary>
@@ -226,17 +226,24 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Første batch er under arbeid. Legg igjen mobilnummeret ditt, så får du
-        én SMS når Bare Kylling er klar – og hvor du får tak i den.
+        Én SMS når Drop 1 åpner. Du kjøper før alle andre, og én på lista vinner 10 gratis pakker.
       </p>
 
-      <form class="form" id="venteliste" novalidate>
+      <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
+        <div class="form__plasser" data-plasser hidden>
+          <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
+          <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+          <p class="form__sosial" data-plasser-sosial data-kort hidden></p>
+        </div>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
-          <input class="form__input" id="telefon" name="telefon" type="tel" inputmode="tel"
-                 autocomplete="tel" placeholder="Mobilnummer (8 siffer)" maxlength="20" required
-                 aria-describedby="form-status" />
-          <button class="btn btn--ink btn--lg" type="submit">Sett meg på lista</button>
+          <span class="form__tlf">
+            <span class="form__prefix" aria-hidden="true">+47</span>
+            <input class="form__input" id="telefon" name="telefon" type="tel" inputmode="numeric"
+                   autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
+                   aria-describedby="form-fine form-status" />
+          </span>
+          <button class="btn btn--ink btn--lg" type="submit">Sikre plassen min</button>
         </div>
         <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
         <div class="form__hp" aria-hidden="true">
@@ -245,9 +252,9 @@
         </div>
         <label class="form__samtykke">
           <input class="form__boks" id="samtykke" name="samtykke" type="checkbox" required />
-          <span>Ja, send meg én SMS når Bare Kylling lanserer. Jeg kan trekke samtykket når som helst. Les <a class="link" href="personvern">personvernerklæringen</a>.</span>
+          <span>Ja, send meg én SMS når Drop 1 åpner.</span>
         </label>
-        <p class="form__fine">Bare én SMS om lanseringen – ingenting mer. Nummeret selges ikke og deles ikke med andre.</p>
+        <p class="form__fine" id="form-fine">Nummeret deles aldri, og du kan trekke samtykket når som helst. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -298,7 +305,7 @@
       </nav>
       <div class="foot__nav">
         <p class="foot__h">Om Bare Kylling</p>
-        <p>Ferdigstekt kyllingfilet i porsjonspakke, i to smaker: Original med salt, pepper og urter, og Sweet Paprika. Et enkeltpersonforetak i Bergen, drevet av Lars Martens Dolven.</p>
+        <p>Ferdigstekt kyllingfilet i porsjonspakke, i to smaker: Salt &amp; Pepper og Chili &amp; Lime. Et enkeltpersonforetak i Bergen, drevet av Lars Martens Dolven.</p>
         <p>Ekte mat. Ekte protein.</p>
       </div>
       <div class="foot__nav" data-kontakt>
@@ -318,9 +325,9 @@
 </footer>
 <!-- BK:FELLES bunn END -->
 
-<a class="sticky-cta" href="venteliste">Få beskjed ved lansering</a>
+<a class="sticky-cta" href="venteliste">Sikre plass i Drop 1</a>
 
-<script src="js/content.js?v=20261109a"></script>
-<script src="js/main.js?v=20261109a"></script>
+<script src="js/content.js?v=20261206c"></script>
+<script src="js/main.js?v=20261206c"></script>
 </body>
 </html>

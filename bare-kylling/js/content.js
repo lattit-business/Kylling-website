@@ -31,6 +31,8 @@ window.BK = {
        README.md). Relativ adresse, så den treffer barekylling.no/api/venteliste.
        Så lenge denne er null lagres INGENTING, og siden sier det ærlig.        */
     ventelisteEndepunkt: 'api/venteliste',
+    /* Antall plasser på Drop 1. Baren viser ekte påmeldte mot dette tallet. */
+    drop1Plasser: 100,
 
     /* Ekte e-postadresse. Brukes i feilmeldingene til påmeldingsskjemaet.
        Lenken i footeren og kontaktseksjonen på forsiden står fast i HTML-en
@@ -49,7 +51,7 @@ window.BK = {
     butikkAktiv: false,
     cta: {
       medButikk: { tekst: 'Se hvor du får kjøpt den', href: 'faq#kjop' },
-      utenButikk: { tekst: 'Få beskjed ved lansering', href: 'venteliste' }
+      utenButikk: { tekst: 'Sikre plass i Drop 1', href: 'venteliste' }
     }
   },
 
@@ -57,10 +59,10 @@ window.BK = {
      2. NØKKELTALL I HEROEN — IKKE BEKREFTET
      Tallene under står på pakkedesignet, men er ikke dokumentert gjennom
      næringsanalyse. Heroen viser derfor plassholdere til bekreftet: true.
-     Tallene gjelder én hel pakke (150 g). Avviker smakene, skriv et spenn,
+     Tallene gjelder én hel pakke (113 g). Avviker smakene, skriv et spenn,
      f.eks. '36–38'. NB: 36 g / 185 kcal er fra pakkedesignet, laget da
      pakken var tenkt på 200 g – sjekk dem mot analysen.
-     «0 min tilberedning» og «150 g» står fast i HTML-en, fordi det følger av
+     «0 min tilberedning» og «113 g» står fast i HTML-en, fordi det følger av
      at kyllingen er ferdigstekt og av pakkestørrelsen.
      --------------------------------------------------------------------------- */
   nokkeltall: {
@@ -123,19 +125,19 @@ window.BK = {
      ingredienser = juridisk ingrediensdeklarasjon. IKKE bekreftet ennå.
      allergener   = allergener som skal utheves. IKKE bekreftet ennå.
      naering      = næringsdeklarasjon per 100 g. IKKE bekreftet ennå.
-                    Per pakke regnes ut automatisk fra pakkevekten (150 g).
+                    Per pakke regnes ut automatisk fra pakkevekten (113 g).
      --------------------------------------------------------------------------- */
-  pakkevekt: 150,
+  pakkevekt: 113,
 
   smaker: {
-    'original': {
-      navn: 'Original',
-      smaksnoter: ['Salt', 'Pepper', 'Urter'],
+    'salt-pepper': {
+      navn: 'Salt & Pepper',
+      smaksnoter: ['Havsalt', 'Sort pepper'],
       ingredienser: {
         bekreftet: false,
         base: 'Kyllingfilet',
         tekst: null,
-        notat: 'Fullt navn: «Original – Salt, Pepper & Urter». Hvilke urter som inngår, og ingrediensliste med mengder, må fastsettes.'
+        notat: 'Grovt havsalt og sort pepper. Ingrediensliste med mengder må fastsettes.'
       },
       allergener: {
         bekreftet: false,
@@ -147,14 +149,14 @@ window.BK = {
         per100: { energiKj: null, energiKcal: null, fett: null, mettet: null, karbohydrat: null, sukkerarter: null, protein: null, salt: null }
       }
     },
-    'sweet-paprika': {
-      navn: 'Sweet Paprika',
-      smaksnoter: ['Søt paprika'],
+    'chili-lime': {
+      navn: 'Chili & Lime',
+      smaksnoter: ['Chili', 'Lime'],
       ingredienser: {
         bekreftet: false,
         base: 'Kyllingfilet',
         tekst: null,
-        notat: 'Pakkedesignet på bildene heter bare «Paprika», mens produktnavnet er «Sweet Paprika». Ingrediensliste med mengder må fastsettes.'
+        notat: 'Sterk chili og frisk lime. Ingrediensliste med mengder må fastsettes.'
       },
       allergener: {
         bekreftet: false,
