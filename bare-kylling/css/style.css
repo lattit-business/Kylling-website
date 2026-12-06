@@ -1221,11 +1221,20 @@ body.meny-apen .sticky-cta { display: none; }
 .form__sosial, .drop-badge__sosial { display: flex; align-items: flex-start; gap: .55rem; margin: 0; font-size: .92rem; line-height: 1.4; }
 .form__sosial[hidden], .drop-badge__sosial[hidden] { display: none; }
 .drop-badge__sosial { font-size: .85rem; font-weight: 600; color: rgba(243, 240, 233, .85); }
-/* «Levende» prikk i merkevarens farger: paprika på lys bunn, honning på mørk */
-.puls { flex: none; width: 8px; height: 8px; margin-top: calc((1.4em - 8px) / 2); border-radius: 50%; background: var(--paprika); --puls: rgba(181, 80, 44, .45); }
-.drop-badge__sosial .puls { background: var(--honey); --puls: rgba(241, 178, 64, .5); }
-.anim .puls { animation: puls 2s ease-out infinite; }
-@keyframes puls { 0% { box-shadow: 0 0 0 0 var(--puls); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+/* LIVE-merke: rød prikk som blinker rolig */
+.live {
+  flex: none; display: inline-flex; align-items: center; gap: .4rem;
+  height: 1.4em; padding: 0 .5rem; border-radius: var(--pill);
+  background: rgba(214, 40, 32, .12); color: #B81E17;
+  font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.drop-badge__sosial .live { background: rgba(255, 90, 80, .16); color: #FF7A70; }
+.puls { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #D62820; }
+.anim .puls { animation: puls 2.4s ease-in-out infinite; }
+@keyframes puls {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(214, 40, 32, .45); }
+  50% { opacity: .35; box-shadow: 0 0 0 5px rgba(214, 40, 32, 0); }
+}
 @media (prefers-reduced-motion: reduce) { .anim .puls { animation: none; } }
 
 @media (min-width: 768px) {

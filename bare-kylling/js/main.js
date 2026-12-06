@@ -373,8 +373,8 @@
       var sosial = $('[data-plasser-sosial]', c);
       if (sosial && plassAntall >= 5 && igjen > 0) {
         sosial.innerHTML = sosial.hasAttribute('data-kort')
-          ? '<i class="puls" aria-hidden="true"></i>' + plassAntall + ' har allerede sikret seg plass'
-          : '<i class="puls" aria-hidden="true"></i><span><b>' + plassAntall + ' andre har allerede sikret seg plass.</b> Når alle ' + PLASSER + ' er tatt, stenger Drop 1.</span>';
+          ? '<span class="live"><i class="puls" aria-hidden="true"></i>Live</span><span>' + plassAntall + ' har allerede sikret seg plass</span>'
+          : '<span class="live"><i class="puls" aria-hidden="true"></i>Live</span><span><b>' + plassAntall + ' andre har allerede sikret seg plass.</b> Når alle ' + PLASSER + ' er tatt, stenger Drop 1.</span>';
         sosial.hidden = false;
       }
       c.hidden = false;
