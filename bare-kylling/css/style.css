@@ -389,7 +389,7 @@ body.meny-apen .sticky-cta { display: none; }
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "badge" "cta" "media" "stats";
+  grid-template-areas: "copy" "cta" "media" "stats";
   column-gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 .hero__copy  { grid-area: copy; }
@@ -1231,7 +1231,6 @@ body.meny-apen .sticky-cta { display: none; }
 @media (min-width: 768px) {
   .hero__grid { position: relative; }
   /* Plass til merket over pakkene */
-  .hero__media { padding-top: 7.5rem; }
   .drop-badge {
     grid-area: auto;
     position: absolute; z-index: 3; top: 0; right: 0; margin: 0;
@@ -1267,6 +1266,21 @@ body.meny-apen .sticky-cta { display: none; }
 .form--steg.har-smak .form__steg2 { display: block; }
 .anim .form--steg.har-smak .form__row { animation: inn-opp .4s var(--ease-ut) both; }
 .form.is-done .form__smak, .form.is-done .form__steg2 { display: none !important; }
+
+/* Premien: ett klistremerke på pakkebildet */
+.hero__premie {
+  position: absolute; z-index: 3; left: 2%; top: 4%;
+  display: grid; justify-items: center; text-align: center;
+  padding: .55rem 1rem .65rem; border-radius: 16px;
+  background: var(--honey); color: var(--ink); text-decoration: none;
+  border: 2px solid var(--ink); box-shadow: 0 5px 0 0 var(--ink);
+  transform: rotate(-6deg); transition: transform .25s var(--ease-ut);
+}
+.hero__premie:hover { transform: rotate(-3deg) translateY(-2px); }
+.hero__premie:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.hero__premie-vinn { font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+.hero__premie b { font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: .95; white-space: nowrap; }
+.hero__premie-sub { font-size: .75rem; font-weight: 800; line-height: 1.2; margin-top: .1rem; }
 
 /* HVA ER BARE KYLLING – tre steg med prototypebilder */
 .hva__head { display: grid; gap: .4rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
