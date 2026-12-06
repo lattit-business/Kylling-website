@@ -369,6 +369,14 @@
         if (tekst) { tekst.textContent = 'Drop 1 er full. Meld deg på, så får du plass på Drop 2.'; }
       }
       if (fyll) { fyll.style.width = Math.max(andel, 3) + '%'; }
+      /* Sosialt bevis med ekte tall: vises først når nok har meldt seg på */
+      var sosial = $('[data-plasser-sosial]', c);
+      if (sosial && plassAntall >= 5 && igjen > 0) {
+        sosial.innerHTML = sosial.hasAttribute('data-kort')
+          ? '<i class="puls" aria-hidden="true"></i>' + plassAntall + ' har allerede sikret seg plass'
+          : '<i class="puls" aria-hidden="true"></i><b>' + plassAntall + ' andre har allerede sikret seg plass.</b> Når alle ' + PLASSER + ' er tatt, stenger Drop 1.';
+        sosial.hidden = false;
+      }
       c.hidden = false;
     });
   }

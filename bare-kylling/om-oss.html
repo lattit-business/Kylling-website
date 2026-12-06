@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261205a" />
+<link rel="stylesheet" href="css/style.css?v=20261206a" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -366,6 +366,7 @@
         <div class="form__plasser" data-plasser hidden>
           <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
           <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+          <p class="form__sosial" data-plasser-sosial hidden></p>
         </div>
         <fieldset class="form__smak">
           <legend class="form__smak-h">Hvilken vil du smake først?</legend>
@@ -464,7 +465,7 @@
 
 <a class="sticky-cta" href="venteliste">Sikre plass i Drop 1</a>
 
-<script src="js/content.js?v=20261205a"></script>
-<script src="js/main.js?v=20261205a"></script>
+<script src="js/content.js?v=20261206a"></script>
+<script src="js/main.js?v=20261206a"></script>
 </body>
 </html>
