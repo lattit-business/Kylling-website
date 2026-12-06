@@ -441,6 +441,7 @@
       }
       $('.form__row', form).hidden = true;
       $('.form__fine', form).hidden = true;
+      if ($('.form__samtykke', form)) { $('.form__samtykke', form).hidden = true; }
       form.appendChild(notice);
       if (DEV) {
         form.appendChild(unverifiedBox(
@@ -455,6 +456,14 @@
       startet = true;
       if (window.bkMaal) { window.bkMaal('venteliste_start', { skjema: kilde, side: location.pathname }); }
     });
+
+    var boks = $('.form__boks', form);
+    if (boks) {
+      boks.addEventListener('change', function () {
+        boks.removeAttribute('aria-invalid');
+        if (boks.checked && status.classList.contains('is-error')) { si('', 'info'); }
+      });
+    }
 
     input.addEventListener('input', function () {
       var f = formaterTlf(input.value);
@@ -475,6 +484,13 @@
         return;
       }
 
+      if (boks && !boks.checked) {
+        boks.setAttribute('aria-invalid', 'true');
+        si('Kryss av for at vi kan sende deg SMS-en når Drop 1 åpner.', 'error');
+        boks.focus();
+        return;
+      }
+
       knapp.disabled = true;
       si('Sender …', 'info');
 
@@ -483,7 +499,7 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           telefon: verdi,
-          samtykke: true,
+          samtykke: boks ? boks.checked : true,
           kilde: smak ? kilde + '-' + smak : kilde,
           nettside: felle ? felle.value : ''
         })
