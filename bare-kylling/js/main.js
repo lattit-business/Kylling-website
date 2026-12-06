@@ -203,7 +203,7 @@
 
   /* 3b. Næringsdeklarasjon, ingredienser og allergener per smak. Per pakke
          regnes ut fra pakkevekten, så det holder å fylle inn per 100 g.     */
-  var vekt = BK.pakkevekt || 150;
+  var vekt = BK.pakkevekt || 113;
   $$('details.decl[data-smak]').forEach(function (decl) {
     var smak = (BK.smaker || {})[decl.getAttribute('data-smak')];
     if (!smak) { return; }
