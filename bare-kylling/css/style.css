@@ -474,8 +474,7 @@ body.meny-apen .sticky-cta { display: none; }
   font-size: var(--fs-label); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; line-height: 1.3;
 }
 /* Anslag: tall som ikke er målt ennå */
-.stat__ca { font-family: var(--display); font-weight: 800; font-stretch: var(--condensed); font-size: clamp(1rem, 1.8vw, 1.3rem); }
-.stat__anslag { order: 3; margin-top: .4rem; font-size: .75rem; line-height: 1.35; color: var(--ink-soft); max-width: 24ch; }
+.stat__anslag { order: 3; margin-top: .3rem; font-size: .75rem; line-height: 1.3; color: var(--ink-soft); }
 /* Plassholder: tallet er ikke dokumentert ennå */
 .stat__v.is-pending .stat__num,
 .stat__v.is-pending .stat__unit { opacity: .38; }
