@@ -140,7 +140,7 @@
         <span class="r">Naturens</span>
         <span class="r">proteinbar.</span>
       </h1>
-      <p class="hero__lead">De fleste proteinsnacks er pulver og barer som later som de er mat. Vi lagde en som faktisk <em>er</em> det.</p>
+      <p class="hero__lead">Ekte kylling, stekt og krydret på forhånd. Åpne pakken, spis, fortsett dagen.</p>
     </div>
 
     <div class="hero__media">
@@ -156,7 +156,7 @@
       </picture>
       </span>
 
-      <a class="hero__premie" href="#drop1" aria-label="Vinn 10 pakker. 1 vinner trekkes blant alle på lista til Drop 1.">
+      <a class="hero__premie" href="venteliste" aria-label="Vinn 10 pakker. 1 vinner trekkes blant alle på lista til Drop 1.">
         <span class="hero__premie-vinn" aria-hidden="true">Vinn</span>
         <b aria-hidden="true">10 pakker</b>
         <span class="hero__premie-sub" aria-hidden="true">1 vinner trekkes</span>
@@ -185,42 +185,14 @@
       <div class="hero__anslag"><dt class="sr-only">Om tallene</dt><dd>Protein og kalorier er anslag ut fra Matvaretabellen, en antagelse, men fint å ha et tall.</dd><dd class="stat__note">Lab-en jobber med saken</dd></div>
     </dl>
 
-    <div class="hero__cta" id="drop1">
-      <form class="form form--drop" id="venteliste-hero" data-venteliste data-kilde="hero" novalidate>
-        <div class="form__plasser" data-plasser hidden>
-          <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
-          <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
-          <p class="form__sosial" data-plasser-sosial hidden></p>
-        </div>
-        <fieldset class="form__smak">
-          <legend class="form__smak-h">Hvilke vil du smake? <span class="form__valgfritt">Valgfritt</span></legend>
-          <div class="form__smak-valg">
-            <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
-            <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
-          </div>
-        </fieldset>
-        <div class="form__row">
-          <label class="sr-only" for="telefon-hero">Mobilnummer</label>
-          <span class="form__tlf">
-            <span class="form__prefix" aria-hidden="true">+47</span>
-            <input class="form__input" id="telefon-hero" name="telefon" type="tel" inputmode="numeric"
-                   autocomplete="tel-national" placeholder="123 45 678" maxlength="20" required
-                   aria-describedby="form-fine-hero form-status-hero" />
-          </span>
-          <button class="btn btn--ink btn--lg" type="submit">Sikre plassen min</button>
-        </div>
-        <!-- Skjult felt mot spamroboter: mennesker ser det ikke og fyller det aldri ut -->
-        <div class="form__hp" aria-hidden="true">
-          <label for="nettside-hero">La dette feltet stå tomt</label>
-          <input id="nettside-hero" name="nettside" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <label class="form__samtykke">
-          <input class="form__boks" id="samtykke-hero" name="samtykke" type="checkbox" required />
-          <span>Ja, send meg én SMS når Drop 1 åpner. Jeg kan trekke samtykket når som helst.</span>
-        </label>
-        <p class="form__fine" id="form-fine-hero">Nummeret deles aldri. <a class="link" href="personvern">Personvern</a>.</p>
-        <p class="form__status" id="form-status-hero" role="status" aria-live="polite"></p>
-      </form>
+    <div class="hero__cta">
+      <div class="form__plasser hero__plasser" data-plasser hidden>
+        <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
+        <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
+        <p class="form__sosial" data-plasser-sosial hidden></p>
+      </div>
+      <a class="btn btn--ink btn--lg" href="venteliste">Sikre plassen min</a>
+      <a class="btn btn--ghost btn--lg" href="#smakene">Se de to smakene</a>
       <p class="hero__status"><a class="link" href="om-oss#status">Hvor langt har vi kommet? <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
@@ -532,7 +504,7 @@
     </div>
     <p class="compare__hint" aria-hidden="true">Sveip sidelengs for å se hele tabellen.</p>
     <p class="note">Tallene er avrundede anslag. Kylling, lasagne, burger og pommes frites er regnet ut fra <a class="link" href="https://www.matvaretabellen.no/" rel="noopener">Matvaretabellen</a> (stekt kyllingfilet, frossen kjøpt lasagne, enkel hamburger og en porsjon pommes frites fra gatekjøkken). Proteinbaren er en typisk bar på 55 g, ut fra varedeklarasjonen. Bare Kyllings egne tall, målt i laboratorium, kommer når næringsanalysen er ferdig.</p>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
   </div>
 </section>
 
@@ -671,7 +643,7 @@
         </div>
       </article>
     </div>
-    <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
   </div>
 </section>
 
@@ -787,7 +759,7 @@
       </details>
       <details class="qa">
         <summary><span>Når kan jeg kjøpe den?</span></summary>
-        <div class="qa__body"><p>Produktet er ikke i salg ennå. <a href="#drop1">Sett deg på lista</a>, så får du beskjed så snart vi vet når og hvor.</p></div>
+        <div class="qa__body"><p>Produktet er ikke i salg ennå. <a href="venteliste">Sett deg på lista</a>, så får du beskjed så snart vi vet når og hvor.</p></div>
       </details>
     </div>
 

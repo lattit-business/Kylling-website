@@ -2583,3 +2583,6 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 }
 .foot__cookie { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 }
+
+/* Forsiden: plassbar og LIVE over knappen til ventelistesiden */
+.hero__plasser { flex-basis: 100%; max-width: 34rem; margin: 0; }
