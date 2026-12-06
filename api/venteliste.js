@@ -48,7 +48,7 @@ const crypto = require('crypto');
 const TABELL = 'venteliste';
 const GRENSE = { antall: 10, vindu: 600 };
 /* Bytt når samtykketeksten i skjemaet endres, så vi vet hva hver enkelt sa ja til */
-const SAMTYKKE_VERSJON = 'sms-drop1-boks-2026-12-06';
+const SAMTYKKE_VERSJON = 'sms-drop1-boks-2026-12-06b';
 
 function supabase(env) {
   const url = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL || '';

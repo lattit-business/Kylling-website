@@ -97,7 +97,7 @@ const ENV = { SUPABASE_URL: 'https://abc.supabase.co/', SUPABASE_SERVICE_ROLE_KE
   const lagret = JSON.parse(kall[0].opts.body);
   assert.strictEqual(lagret.telefon, '+4791234567');
   assert.strictEqual(lagret.kilde, 'cta');
-  assert.strictEqual(lagret.samtykke_versjon, 'sms-drop1-boks-2026-12-06');
+  assert.strictEqual(lagret.samtykke_versjon, 'sms-drop1-boks-2026-12-06b');
   assert.ok(!isNaN(Date.parse(lagret.samtykke_tid)), 'samtykketidspunkt lagres');
 
   /* Samme nummer to ganger: ok, én rad */

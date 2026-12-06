@@ -359,22 +359,15 @@
       <p class="kicker">Kommer snart</p>
       <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
       <p class="launch__lead">
-        Drop 1 har bare 100 plasser. Legg igjen mobilnummeret ditt, så får du én SMS når Drop 1 åpner og kan kjøpe før alle andre. Alle på lista er med i trekningen der én vinner får 10 gratis pakker.
+        Én SMS når Drop 1 åpner. Du kjøper før alle andre, og én på lista vinner 10 gratis pakker.
       </p>
 
       <form class="form form--drop" id="venteliste" data-venteliste data-kilde="cta" novalidate>
         <div class="form__plasser" data-plasser hidden>
           <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
           <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
-          <p class="form__sosial" data-plasser-sosial hidden></p>
+          <p class="form__sosial" data-plasser-sosial data-kort hidden></p>
         </div>
-        <fieldset class="form__smak">
-          <legend class="form__smak-h">Hvilke vil du smake? <span class="form__valgfritt">Valgfritt</span></legend>
-          <div class="form__smak-valg">
-            <button class="smak-knapp" type="button" data-smak="salt-pepper" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Salt &amp; Pepper</button>
-            <button class="smak-knapp" type="button" data-smak="chili-lime" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Chili &amp; Lime</button>
-          </div>
-        </fieldset>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
           <span class="form__tlf">
@@ -392,9 +385,9 @@
         </div>
         <label class="form__samtykke">
           <input class="form__boks" id="samtykke" name="samtykke" type="checkbox" required />
-          <span>Ja, send meg én SMS når Drop 1 åpner. Jeg kan trekke samtykket når som helst.</span>
+          <span>Ja, send meg én SMS når Drop 1 åpner.</span>
         </label>
-        <p class="form__fine" id="form-fine">Nummeret deles aldri. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine">Nummeret deles aldri, og du kan trekke samtykket når som helst. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>

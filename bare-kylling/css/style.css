@@ -2599,3 +2599,11 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
   .hero__media { margin-top: 2.6rem; }
   .hero__premie { top: -1.6rem; }
 }
+
+/* Ventelisteskjemaet: det som betyr noe er større, resten er stille */
+.form--drop .form__plasser { max-width: 36rem; gap: .55rem; margin-bottom: 1.4rem; }
+.form--drop .form__plasser-tekst { font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.2; }
+.form--drop .plassbar { height: 14px; }
+.form--drop .form__sosial { font-size: 1rem; align-items: center; }
+.form--drop .form__samtykke { font-size: 1rem; }
+.form--drop .form__fine { font-size: .85rem; color: var(--ink-soft); }
