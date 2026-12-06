@@ -1282,7 +1282,7 @@ body.meny-apen .sticky-cta { display: none; }
 .hero__premie b { font-family: var(--display); font-weight: 900; font-stretch: 75%; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: .95; white-space: nowrap; }
 .hero__premie-sub { font-size: .75rem; font-weight: 800; line-height: 1.2; margin-top: .1rem; }
 @media (max-width: 767px) {
-  .hero__premie { top: -.9rem; left: var(--gut); padding: .4rem .75rem .5rem; box-shadow: 0 4px 0 0 var(--ink); }
+  .hero__premie { top: .2rem; left: var(--gut); padding: .4rem .75rem .5rem; box-shadow: 0 4px 0 0 var(--ink); }
   .hero__premie-vinn { font-size: .72rem; }
   .hero__premie b { font-size: 1.4rem; }
   .hero__premie-sub { font-size: .66rem; }
