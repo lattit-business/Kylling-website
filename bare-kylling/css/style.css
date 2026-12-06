@@ -2361,8 +2361,8 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
     grid-template-areas:
       "copy  media"
       "cta   media"
-      "stats media";
-    grid-template-rows: auto auto 1fr;
+      "stats stats";
+    grid-template-rows: auto 1fr auto;
     align-items: start;
   }
   .hero__copy { padding-top: clamp(1rem, 3vw, 2.5rem); }
