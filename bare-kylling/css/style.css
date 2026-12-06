@@ -2318,7 +2318,7 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stat, .stat:nth-child(odd), .stat:nth-child(even) { padding: 1rem .9rem 1rem 0; border-right: 1px solid rgba(17, 17, 15, .28); border-bottom: 0; }
   .stat + .stat { padding-left: .9rem; }
-  .stat:last-child { border-right: 0; }
+  .stat:last-child, .hero__stats .stat:nth-child(4) { border-right: 0; }
 
   /* En dag: vannrett spor under en himmel som går fra morgen til natt */
   .dag { --himmel-h: clamp(120px, 13vw, 168px); }
