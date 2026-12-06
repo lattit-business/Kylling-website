@@ -1257,6 +1257,8 @@ body.meny-apen .sticky-cta { display: none; }
 /* Første steg i skjemaet: velg smak (et lite ja før nummeret) */
 .form__smak { border: 0; margin: 0 0 .9rem; padding: 0; min-width: 0; }
 .form__smak-h { padding: 0; margin-bottom: .6rem; font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: 1.45rem; line-height: 1.1; }
+.form__stegnr { display: block; margin-bottom: .3rem; font-family: var(--sans); font-stretch: normal; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.form.is-done .form__stegnr { display: none; }
 .form__smak-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
 .smak-knapp {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 48px;
@@ -2401,8 +2403,9 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
     grid-template-rows: auto 1fr auto;
     align-items: start;
   }
-  .hero__copy { padding-top: clamp(1rem, 3vw, 2.5rem); }
-  .hero__h1 { font-size: min(8.4rem, 8.6vw); }
+  .hero__copy { padding-top: clamp(.5rem, 1.5vw, 1.2rem); }
+  .hero__h1 { font-size: min(7.2rem, 7.4vw); }
+  .hero { padding-top: clamp(1rem, 2vw, 1.8rem); }
   .hero__media {
     align-self: center;
     margin: 0 calc(-1 * var(--bleed)) 0 0;
