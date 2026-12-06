@@ -2607,3 +2607,22 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 .form--drop .form__sosial { font-size: 1rem; align-items: center; }
 .form--drop .form__samtykke { font-size: 1rem; }
 .form--drop .form__fine { font-size: .85rem; color: var(--ink-soft); }
+
+/* Skjemaet: avrundede, men skarpere hjørner enn pillen */
+.form--drop .form__input, .form--drop .form__row .btn { border-radius: 14px; }
+
+/* Plassbaren: kyllingen løper mot egget i enden */
+.form--drop .plassbar { overflow: visible; position: relative; margin-top: 1.6rem; }
+.form--drop .plassbar i { position: relative; min-width: 14px; }
+.form--drop .plassbar i::after {
+  content: ""; position: absolute; right: -20px; bottom: 4px; width: 42px; height: 42px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%2311110F' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(14 8)'><path d='M63.5 4c2.5-4 7.5-3 9 1.5 2.5-4 8-3 8.5 1.5 4-1.5 8 1.5 6.5 6 3 2.5 4.5 6 4.5 9.5l7.5 3.5-9 4.5' fill='%23F3F0E9'/><path d='M90 30.5c-1 4.5-1.5 8-1.5 12.5v15.5C88.5 73.5 77 85 62.5 85h-16C32 85 20.5 73.5 20.5 59c0-1 0-2 .2-3'/><path d='M21.5 61.5L2 56.5l19-12L1.5 29l25 4.5c12.5 2 24-.5 32-6.5 3.5-2.5 5.5-6.5 5.5-11'/><path d='M42 84.5l-9 11-9-1M63 84.5l7 9 10 1'/><circle cx='75.5' cy='18.5' r='3' fill='%2311110F' stroke='none'/></g><path d='M3 58h8M1 70h10M5 82h6'/></svg>") no-repeat center / contain;
+  transform-origin: 50% 100%;
+}
+.anim .form--drop .plassbar i::after { animation: kylling-lop .45s ease-in-out infinite alternate; }
+@keyframes kylling-lop { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-3px) rotate(3deg); } }
+.form--drop .plassbar::after {
+  content: ""; position: absolute; right: -4px; bottom: 3px; width: 20px; height: 26px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'><path d='M20 3C10 3 3 20 3 32a17 17 0 0 0 34 0C37 20 30 3 20 3z' fill='%23FAF8F3' stroke='%2311110F' stroke-width='3'/><path d='M12 30l4-4 4 4 4-4 4 4' fill='none' stroke='%2311110F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / contain;
+}
+@media (prefers-reduced-motion: reduce) { .anim .form--drop .plassbar i::after { animation: none; } }
