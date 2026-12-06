@@ -374,7 +374,7 @@
       if (sosial && plassAntall >= 5 && igjen > 0) {
         sosial.innerHTML = sosial.hasAttribute('data-kort')
           ? '<i class="puls" aria-hidden="true"></i>' + plassAntall + ' har allerede sikret seg plass'
-          : '<i class="puls" aria-hidden="true"></i><b>' + plassAntall + ' andre har allerede sikret seg plass.</b> Når alle ' + PLASSER + ' er tatt, stenger Drop 1.';
+          : '<i class="puls" aria-hidden="true"></i><span><b>' + plassAntall + ' andre har allerede sikret seg plass.</b> Når alle ' + PLASSER + ' er tatt, stenger Drop 1.</span>';
         sosial.hidden = false;
       }
       c.hidden = false;
