@@ -1186,6 +1186,10 @@ body.meny-apen .sticky-cta { display: none; }
   font-size: clamp(2.1rem, 3vw, 2.8rem); line-height: .95; letter-spacing: -.02em;
 }
 /* Premien er et eget gult klistremerke, litt skjevt, så det er det første øyet ser */
+@media (max-width: 767px) {
+  .drop-badge__h { font-size: clamp(1.7rem, 7.6vw, 2.1rem); }
+  .drop-badge__premie { margin-top: -.4rem; }
+}
 .drop-badge__premie {
   grid-area: premie; justify-self: end;
   display: grid; justify-items: center; text-align: center;
