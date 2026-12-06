@@ -405,6 +405,7 @@ body.meny-apen .sticky-cta { display: none; }
   margin-bottom: clamp(1rem, 2.4vw, 1.6rem);
 }
 .hero__h1 .r { display: block; }
+.hero__lead em { font-style: normal; font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .hero__lead {
   font-size: var(--fs-lead); line-height: 1.45; font-weight: 600;
   max-width: 34ch;
