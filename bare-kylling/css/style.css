@@ -2509,7 +2509,7 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 /* Informasjonskapsler / samtykke. Liten, rolig boks nederst. Godta og
    avslå er like synlige (Datatilsynet: avslag skal være like lett). */
 .cookie {
-  --cookie-gronn: #5E6B4E;
+  --cookie-gronn: #2F7A2A;
   position: fixed;
   left: 1rem; right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -2572,9 +2572,9 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
   border-radius: 999px;
   cursor: pointer;
 }
-.cookie__knapp:hover { background: rgba(94, 107, 78, .08); }
+.cookie__knapp:hover { background: rgba(47, 122, 42, .08); }
 .cookie__knapp--ja { color: #F3F0E9; background: var(--cookie-gronn); }
-.cookie__knapp--ja:hover { background: #4D5940; }
+.cookie__knapp--ja:hover { background: #24621F; }
 .cookie__knapp--lenke { flex: 0 1 auto; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 .cookie__knapp:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 480px) {
