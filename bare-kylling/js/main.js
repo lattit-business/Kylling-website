@@ -263,7 +263,7 @@
       var ing = s.ingredienser || {};
       var art = el('article', 'ing');
       var h = el('h3', 'ing__navn');
-      h.appendChild(el('span', 'dot dot--' + (key === 'original' ? 'original' : 'paprika')));
+      h.appendChild(el('span', 'dot dot--' + (key === 'salt-pepper' ? 'original' : 'paprika')));
       h.appendChild(document.createTextNode(s.navn));
       art.appendChild(h);
 

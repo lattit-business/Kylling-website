@@ -130,14 +130,14 @@ window.BK = {
   pakkevekt: 113,
 
   smaker: {
-    'original': {
-      navn: 'Original',
-      smaksnoter: ['Salt', 'Pepper', 'Urter'],
+    'salt-pepper': {
+      navn: 'Salt & Pepper',
+      smaksnoter: ['Havsalt', 'Sort pepper'],
       ingredienser: {
         bekreftet: false,
         base: 'Kyllingfilet',
         tekst: null,
-        notat: 'Fullt navn: «Original – Salt, Pepper & Urter». Hvilke urter som inngår, og ingrediensliste med mengder, må fastsettes.'
+        notat: 'Grovt havsalt og sort pepper. Ingrediensliste med mengder må fastsettes.'
       },
       allergener: {
         bekreftet: false,
@@ -149,14 +149,14 @@ window.BK = {
         per100: { energiKj: null, energiKcal: null, fett: null, mettet: null, karbohydrat: null, sukkerarter: null, protein: null, salt: null }
       }
     },
-    'sweet-paprika': {
-      navn: 'Sweet Paprika',
-      smaksnoter: ['Søt paprika'],
+    'chili-lime': {
+      navn: 'Chili & Lime',
+      smaksnoter: ['Chili', 'Lime'],
       ingredienser: {
         bekreftet: false,
         base: 'Kyllingfilet',
         tekst: null,
-        notat: 'Pakkedesignet på bildene heter bare «Paprika», mens produktnavnet er «Sweet Paprika». Ingrediensliste med mengder må fastsettes.'
+        notat: 'Sterk chili og frisk lime. Ingrediensliste med mengder må fastsettes.'
       },
       allergener: {
         bekreftet: false,

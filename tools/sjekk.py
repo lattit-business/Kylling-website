@@ -30,8 +30,7 @@ FORBUDT = [
     r"tilsatt vann",
 ]
 # Smaker og navn som er tatt ut av sortimentet. Skal ikke stå noe sted på nettstedet.
-UTGATT = [r"brown sugar", r"smoky", r"chili", r"\blime\b", r"sitron", r"honning",
-          r"salt &(?:amp;)? ?pepper"]
+UTGATT = [r"brown sugar", r"smoky", r"sitron", r"honning", r"sweet paprika"]
 LIVE = "https://barekylling.no/"
 
 

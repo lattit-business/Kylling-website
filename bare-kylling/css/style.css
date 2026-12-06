@@ -233,7 +233,7 @@ input { font: inherit; }
 /* Fargeprikk for smakene */
 .dot { display: inline-block; flex: none; width: .8em; height: .8em; border-radius: 50%; }
 .dot--original    { background: var(--forest); }
-.dot--paprika { background: var(--paprika); }
+.dot--paprika { background: #D62820; } /* Chili & Lime */
 
 /* Merkelapp for opplysninger som ikke er klare ennå */
 .tag {
