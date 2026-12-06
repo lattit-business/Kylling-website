@@ -1233,11 +1233,12 @@ body.meny-apen .sticky-cta { display: none; }
   font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
 .drop-badge__sosial .live { background: rgba(255, 90, 80, .16); color: #FF7A70; }
-.puls { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #D62820; }
-.anim .puls { animation: puls 2.4s ease-in-out infinite; }
-@keyframes puls {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(214, 40, 32, .45); }
-  50% { opacity: .35; box-shadow: 0 0 0 5px rgba(214, 40, 32, 0); }
+.puls { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF1A0E; }
+.anim .puls { animation: live-puls 1.6s ease-in-out infinite; }
+/* Alltid knallrød: prikken vokser og krymper, fargen og opasiteten står fast */
+@keyframes live-puls {
+  0%, 100% { transform: scale(.8); }
+  50% { transform: scale(1.35); }
 }
 @media (prefers-reduced-motion: reduce) { .anim .puls { animation: none; } }
 
@@ -2586,3 +2587,14 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 
 /* Forsiden: plassbar og LIVE over knappen til ventelistesiden */
 .hero__plasser { flex-basis: 100%; max-width: 34rem; margin: 0; }
+
+/* Mobil: ryddig stabel. Stor knapp i full bredde, lenkene under, luft før bildet */
+@media (max-width: 767px) {
+  .hero__cta { flex-direction: column; align-items: stretch; gap: .9rem; }
+  .hero__cta > .btn--ink { width: 100%; justify-content: center; }
+  .hero__cta > .btn--ghost { display: none; }
+  .hero__cta .hero__status { text-align: center; font-size: .9rem; }
+  .hero__plasser { margin-bottom: .3rem; }
+  .hero__media { margin-top: 2.6rem; }
+  .hero__premie { top: -1.6rem; }
+}
