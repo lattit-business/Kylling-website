@@ -1225,7 +1225,7 @@ body.meny-apen .sticky-cta { display: none; }
 .live {
   flex: none; display: inline-flex; align-items: center; gap: .4rem;
   height: 1.4em; padding: 0 .5rem; border-radius: var(--pill);
-  background: rgba(214, 40, 32, .12); color: #B81E17;
+  background: var(--cream-hi); color: #C21F18;
   font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
 .drop-badge__sosial .live { background: rgba(255, 90, 80, .16); color: #FF7A70; }
