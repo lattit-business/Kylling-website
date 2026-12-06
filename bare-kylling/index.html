@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261206b" />
+<link rel="stylesheet" href="css/style.css?v=20261206c" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -164,21 +164,15 @@
     </div>
 
     <dl class="stats hero__stats" aria-label="Nøkkeltall per pakke">
-      <!-- Anslag, ikke målt: 4 oz (113 g) tilberedt kyllingfilet ≈ 31 g protein per 100 g (USDA) → ca. 35 g.
-           Bytt til målt tall per pakke når næringsanalysen er ferdig. -->
+      <!-- Anslag, ikke målt: 150 g stekt kyllingfilet etter Matvaretabellen (samme tall som i sammenligningen).
+           Bytt til målte tall når næringsanalysen er ferdig. -->
       <div class="stat">
-        <dt class="stat__k">Protein per 4 oz</dt>
-        <dd class="stat__v"><span class="stat__num">35</span><span class="stat__unit">g</span></dd>
-        <dd class="stat__anslag">Ca.-tall: en antagelse, men fint å ha et tall.</dd>
-        <dd class="stat__note">Lab-en jobber med saken</dd>
+        <dt class="stat__k">Protein per pakke</dt>
+        <dd class="stat__v"><span class="stat__ca">ca.</span><span class="stat__num">44</span><span class="stat__unit">g</span></dd>
       </div>
-      <!-- Anslag, ikke målt: 4 oz (113 g) tilberedt kyllingfilet ≈ 165 kcal per 100 g (USDA) → ca. 190 kcal.
-           Bytt til målt tall per pakke når næringsanalysen er ferdig. -->
       <div class="stat">
-        <dt class="stat__k">Kalorier per 4 oz</dt>
-        <dd class="stat__v"><span class="stat__num">190</span><span class="stat__unit">kcal</span></dd>
-        <dd class="stat__anslag">Ca.-tall: en antagelse, men fint å ha et tall.</dd>
-        <dd class="stat__note">Lab-en jobber med saken</dd>
+        <dt class="stat__k">Kalorier per pakke</dt>
+        <dd class="stat__v"><span class="stat__ca">ca.</span><span class="stat__num">200</span><span class="stat__unit">kcal</span></dd>
       </div>
       <div class="stat">
         <dt class="stat__k">Tilberedning</dt>
@@ -188,6 +182,7 @@
         <dt class="stat__k">Kyllingfilet per pakke</dt>
         <dd class="stat__v"><span class="stat__num">150</span><span class="stat__unit">g</span></dd>
       </div>
+      <div class="hero__anslag"><dt class="sr-only">Om tallene</dt><dd>Protein og kalorier er anslag ut fra Matvaretabellen, en antagelse, men fint å ha et tall.</dd><dd class="stat__note">Lab-en jobber med saken</dd></div>
     </dl>
 
     <div class="hero__cta" id="drop1">
@@ -198,14 +193,12 @@
           <p class="form__sosial" data-plasser-sosial hidden></p>
         </div>
         <fieldset class="form__smak">
-          <legend class="form__smak-h"><span class="form__stegnr">Steg 1 av 2</span>Hvilken vil du smake først?</legend>
+          <legend class="form__smak-h">Hvilke vil du smake? <span class="form__valgfritt">Valgfritt</span></legend>
           <div class="form__smak-valg">
             <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
             <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
-            <button class="smak-knapp" type="button" data-smak="begge" aria-pressed="false">Begge</button>
           </div>
         </fieldset>
-        <p class="form__steg2" aria-live="polite"><span class="form__stegnr">Steg 2 av 2</span>Godt valg. Hvor skal vi sende SMS-en når Drop 1 åpner?</p>
         <div class="form__row">
           <label class="sr-only" for="telefon-hero">Mobilnummer</label>
           <span class="form__tlf">
@@ -225,7 +218,7 @@
           <input class="form__boks" id="samtykke-hero" name="samtykke" type="checkbox" required />
           <span>Ja, send meg én SMS når Drop 1 åpner. Jeg kan trekke samtykket når som helst.</span>
         </label>
-        <p class="form__fine" id="form-fine-hero">Bare én SMS, ingenting annet. Nummeret deles aldri, og du kan melde deg av når du vil. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine-hero">Nummeret deles aldri. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status-hero" role="status" aria-live="polite"></p>
       </form>
       <p class="hero__status"><a class="link" href="om-oss#status">Hvor langt har vi kommet? <span aria-hidden="true">→</span></a></p>
@@ -242,60 +235,6 @@
     <span>Ekte mat</span><span>Ekte protein</span><span>Ferdigstekt</span><span>0 min tilberedning</span><span>Original</span><span>Sweet Paprika</span><span>Åpne. Spis. Fortsett dagen.</span>
   </div>
 </div>
-
-<!-- ============================================================
-     HVA DU FÅR – fire grunner, med bildet «Rett fra pakken»
-     (tanken fra Impeccables «Transform Your Body», uten helsepåstander)
-     ============================================================ -->
-<section class="sec gains" id="hva-du-far" aria-labelledby="gains-tittel">
-  <div class="shell gains__grid">
-    <figure class="pic gains__media">
-      <picture>
-        <source type="image/webp"
-                srcset="images/rett-fra-pakken-540.webp 540w, images/rett-fra-pakken-800.webp 800w, images/rett-fra-pakken-1087.webp 1087w"
-                sizes="(min-width: 900px) 42vw, 100vw" />
-        <img src="images/rett-fra-pakken.jpg"
-             alt="En ung mann med krøllete hår og solbriller tar en stor bit av en krydret kyllingfilet han holder i hendene, foran en oransje vegg."
-             width="1087" height="1447" loading="lazy" decoding="async" />
-      </picture>
-      <figcaption class="moment__label">Rett fra pakken</figcaption>
-    </figure>
-
-    <div class="gains__body">
-      <div class="sec__head gains__head">
-        <p class="marker">Hva du får</p>
-        <h2 class="display" id="gains-tittel">Mat som holder tritt med deg</h2>
-        <p class="lead"><strong>150 g ekte kyllingfilet</strong> i hver pakke – for travle folk som vil spise ordentlig, også når dagen går fort.</p>
-      </div>
-
-      <ul class="gains__list">
-        <li class="gain">
-          <span class="gain__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="images/figurer.svg#ikon-kylling"></use></svg></span>
-          <h3 class="gain__h3">Bare ekte kylling</h3>
-          <p>Ingen pulver, ingen shake – bare kyllingfilet og krydder du kjenner igjen.</p>
-        </li>
-        <li class="gain">
-          <span class="gain__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="images/figurer.svg#ikon-nam"></use></svg></span>
-          <h3 class="gain__h3">Mat, ikke snacks</h3>
-          <p>Et helt stykke kyllingfilet på 150 g – et ordentlig mellommåltid i stedet for enda en snack.</p>
-        </li>
-        <li class="gain">
-          <span class="gain__icon gain__icon--fleks" aria-hidden="true"><svg class="figure" focusable="false"><use href="images/figurer.svg#kylling-flekser"></use></svg></span>
-          <h3 class="gain__h3">Kropp og trening</h3>
-          <p>Kyllingfilet er naturlig rik på protein, og protein bidrar til å øke og opprettholde muskelmassen.</p>
-        </li>
-        <li class="gain">
-          <span class="gain__icon gain__timer" aria-hidden="true">
-            <svg viewBox="0 0 64 64" focusable="false"><circle class="gain__spor" cx="32" cy="32" r="27" /><circle class="gain__ring" cx="32" cy="32" r="27" pathLength="100" /></svg>
-            <b>0</b><small>min</small>
-          </span>
-          <h3 class="gain__h3">Sparer tid</h3>
-          <p>Dropp matboksene: klar på null minutter, så det er lett å holde rytmen – også på travle dager.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================
      HVA ER BARE KYLLING – kort forklart, med ekte bilder av prototypene
@@ -679,59 +618,6 @@
 </section>
 
 <!-- ============================================================
-     PÅ FARTEN – produktet i hverdagen
-     ============================================================ -->
-<section class="sec sec--forest onthego" id="pa-farten" aria-labelledby="onthego-tittel">
-  <div class="shell">
-    <div class="sec__head">
-      <p class="marker marker--light">Når som helst</p>
-      <h2 class="display" id="onthego-tittel">Åpne. Spis.<br />Fortsett dagen.</h2>
-      <p class="lead">Etter trening, i friminuttet eller mellom to møter. Ingen panne, ingen matboks – bare åpne og spis.</p>
-    </div>
-
-    <div class="onthego__grid">
-      <figure class="moment">
-        <picture>
-          <source type="image/webp"
-                  srcset="images/farten-treningsbag-540.webp 540w, images/farten-treningsbag-800.webp 800w"
-                  sizes="(min-width: 900px) 23vw, 50vw" />
-          <img src="images/farten-treningsbag.jpg"
-               alt="En pakke Bare Kylling Sweet Paprika oppi en åpen treningsbag på en benk i en garderobe, ved siden av en drikkeflaske og et håndkle."
-               width="1086" height="1448" loading="lazy" decoding="async" />
-        </picture>
-        <figcaption class="moment__label">Etter trening</figcaption>
-      </figure>
-      <figure class="moment">
-        <picture>
-          <source type="image/webp"
-                  srcset="images/farten-skolesekk-540.webp 540w, images/farten-skolesekk-800.webp 800w"
-                  sizes="(min-width: 900px) 23vw, 50vw" />
-          <img src="images/farten-skolesekk.jpg"
-               alt="En pakke Bare Kylling Original i en åpen skolesekk med bøker, ved en pult med drikkeflaske og notatbok."
-               width="1122" height="1402" loading="lazy" decoding="async" />
-        </picture>
-        <figcaption class="moment__label">På skolen</figcaption>
-      </figure>
-      <figure class="moment">
-        <picture>
-          <source type="image/webp"
-                  srcset="images/spis-ute-540.webp 540w, images/spis-ute-800.webp 800w"
-                  sizes="(min-width: 900px) 23vw, 50vw" />
-          <img src="images/spis-ute.jpg"
-               alt="En smilende kvinne med krøllete hår biter i en krydret kyllingfilet ute på gresset en solfylt dag."
-               width="1136" height="998" loading="lazy" decoding="async" />
-        </picture>
-        <figcaption class="moment__label">Mellom måltider</figcaption>
-      </figure>
-      <div class="moment moment--text">
-        <svg class="figure" aria-hidden="true" focusable="false"><use href="images/figurer.svg#kylling-loper"></use></svg>
-        <p class="moment__h">Og på jobb, på bussen og på vei hjem.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
      SMAKENE – nøyaktig to
      ============================================================ -->
 <section class="sec flavors" id="smakene" aria-labelledby="flavors-tittel">
@@ -786,56 +672,6 @@
       </article>
     </div>
     <p class="drop-nudge"><a class="btn btn--honey" href="#drop1">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
-  </div>
-</section>
-
-<!-- ============================================================
-     KVALITET
-     ============================================================ -->
-<section class="sec sec--ink quality" id="kvalitet" aria-labelledby="quality-tittel">
-  <div class="shell split split--flip">
-    <figure class="pic pic--3x2 split__media">
-      <picture>
-        <source type="image/webp"
-                srcset="images/to-pakker-forfra-720.webp 720w, images/to-pakker-forfra-1100.webp 1100w, images/to-pakker-forfra-1536.webp 1536w"
-                sizes="(min-width: 900px) 46vw, 100vw" />
-        <img src="images/to-pakker-forfra.jpg"
-             alt="To pakker Bare Kylling forfra på lys bakgrunn. Kyllingfileten synes tydelig gjennom den klare emballasjen."
-             width="1536" height="1024" loading="lazy" decoding="async" />
-      </picture>
-    </figure>
-
-    <div class="split__body">
-      <p class="marker marker--light">Kvalitet</p>
-      <h2 class="display" id="quality-tittel">Du ser hva du får</h2>
-      <p class="lead">Emballasjen er klar, så du ser kyllingfileten før du åpner den.</p>
-
-      <ul class="quality__list">
-        <li class="qitem">
-          <svg class="icon qitem__icon" aria-hidden="true" focusable="false"><use href="images/figurer.svg#ikon-kylling"></use></svg>
-          <div>
-            <h3 class="qitem__h3">Hva er i pakken</h3>
-            <p>Kyllingfilet og krydder. Den fullstendige ingredienslisten publiseres når resepten er låst.</p>
-          </div>
-        </li>
-        <li class="qitem">
-          <svg class="icon qitem__icon" aria-hidden="true" focusable="false"><use href="images/figurer.svg#ikon-sted"></use></svg>
-          <div>
-            <h3 class="qitem__h3">Hvor kyllingen kommer fra</h3>
-            <p data-info="opprinnelse">Fra en kylling – så mye kan vi love. Vi holder på å spikre leverandøren, og opprinnelseslandet står her før lansering.</p>
-            <span class="tag tag--pending" data-info-tag="opprinnelse">Under arbeid</span>
-          </div>
-        </li>
-        <li class="qitem">
-          <svg class="icon qitem__icon" aria-hidden="true" focusable="false"><use href="images/figurer.svg#ikon-hake"></use></svg>
-          <div>
-            <h3 class="qitem__h3">Kvalitetskontroll</h3>
-            <p data-info="kvalitetskontroll">Vi jobber med produksjonen nå. Hvordan kyllingen lages og kontrolleres, forteller vi her når første batch er i gang.</p>
-            <span class="tag tag--pending" data-info-tag="kvalitetskontroll">Under arbeid</span>
-          </div>
-        </li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -979,14 +815,12 @@
           <p class="form__sosial" data-plasser-sosial hidden></p>
         </div>
         <fieldset class="form__smak">
-          <legend class="form__smak-h"><span class="form__stegnr">Steg 1 av 2</span>Hvilken vil du smake først?</legend>
+          <legend class="form__smak-h">Hvilke vil du smake? <span class="form__valgfritt">Valgfritt</span></legend>
           <div class="form__smak-valg">
             <button class="smak-knapp" type="button" data-smak="original" aria-pressed="false"><span class="dot dot--original" aria-hidden="true"></span>Original</button>
             <button class="smak-knapp" type="button" data-smak="paprika" aria-pressed="false"><span class="dot dot--paprika" aria-hidden="true"></span>Sweet Paprika</button>
-            <button class="smak-knapp" type="button" data-smak="begge" aria-pressed="false">Begge</button>
           </div>
         </fieldset>
-        <p class="form__steg2" aria-live="polite"><span class="form__stegnr">Steg 2 av 2</span>Godt valg. Hvor skal vi sende SMS-en når Drop 1 åpner?</p>
         <div class="form__row">
           <label class="sr-only" for="telefon">Mobilnummer</label>
           <span class="form__tlf">
@@ -1006,7 +840,7 @@
           <input class="form__boks" id="samtykke" name="samtykke" type="checkbox" required />
           <span>Ja, send meg én SMS når Drop 1 åpner. Jeg kan trekke samtykket når som helst.</span>
         </label>
-        <p class="form__fine" id="form-fine">Bare én SMS, ingenting annet. Nummeret deles aldri, og du kan melde deg av når du vil. <a class="link" href="personvern">Personvern</a>.</p>
+        <p class="form__fine" id="form-fine">Nummeret deles aldri. <a class="link" href="personvern">Personvern</a>.</p>
         <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -1096,7 +930,7 @@
 
 <a class="sticky-cta" href="venteliste">Sikre plass i Drop 1</a>
 
-<script src="js/content.js?v=20261206b"></script>
-<script src="js/main.js?v=20261206b"></script>
+<script src="js/content.js?v=20261206c"></script>
+<script src="js/main.js?v=20261206c"></script>
 </body>
 </html>

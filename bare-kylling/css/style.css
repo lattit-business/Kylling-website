@@ -475,6 +475,9 @@ body.meny-apen .sticky-cta { display: none; }
   font-size: var(--fs-label); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; line-height: 1.3;
 }
 /* Anslag: tall som ikke er målt ennå */
+.stat__ca { font-family: var(--display); font-weight: 800; font-stretch: var(--condensed); font-size: clamp(.95rem, 1.6vw, 1.2rem); }
+.hero__anslag { grid-column: 1 / -1; margin: .7rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; font-size: .8rem; color: var(--ink-soft); }
+.hero__anslag .stat__note { margin-top: 0; }
 .stat__anslag { order: 3; margin-top: .3rem; font-size: .75rem; line-height: 1.3; color: var(--ink-soft); }
 /* Plassholder: tallet er ikke dokumentert ennå */
 .stat__v.is-pending .stat__num,
@@ -1256,13 +1259,14 @@ body.meny-apen .sticky-cta { display: none; }
 
 /* Første steg i skjemaet: velg smak (et lite ja før nummeret) */
 .form__smak { border: 0; margin: 0 0 .9rem; padding: 0; min-width: 0; }
-.form__smak-h { padding: 0; margin-bottom: .6rem; font-family: var(--display); font-weight: 900; font-stretch: 82%; font-size: 1.45rem; line-height: 1.1; }
+.form__smak-h { padding: 0; margin-bottom: .5rem; font-weight: 800; font-size: 1rem; line-height: 1.3; }
+.form__valgfritt { margin-left: .35rem; font-family: var(--sans); font-stretch: normal; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
 .form__stegnr { display: block; margin-bottom: .3rem; font-family: var(--sans); font-stretch: normal; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .form.is-done .form__stegnr { display: none; }
 .form__smak-valg { display: flex; flex-wrap: wrap; gap: .5rem; }
 .smak-knapp {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 48px;
-  padding: .6rem 1.1rem; border: 2px solid var(--ink); border-radius: var(--pill);
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  padding: .45rem 1rem; border: 2px solid var(--ink); border-radius: var(--pill);
   background: var(--cream-hi); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer;
   transition: transform .15s var(--ease-ut), background .15s var(--ease);
 }

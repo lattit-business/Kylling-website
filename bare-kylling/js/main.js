@@ -398,22 +398,19 @@
     var startet = false;
     var smak = '';
 
-    /* Steg 1: velg smak. Et lite, morsomt ja før nummeret (micro-yes).
-       Valget sendes med i kilde-feltet, f.eks. «hero-paprika». */
+    /* Smak er valgfritt og kan kombineres. Ingenting er forhåndsvalgt, så
+       tallene viser hva folk faktisk vil ha. Sendes i kilde, f.eks. «hero-begge». */
     var smakKnapper = $$('.smak-knapp', form);
-    if (smakKnapper.length && koblet) {
-      form.classList.add('form--steg');
-      smakKnapper.forEach(function (b) {
-        b.addEventListener('click', function () {
-          smak = b.getAttribute('data-smak');
-          smakKnapper.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          var forste = !form.classList.contains('har-smak');
-          form.classList.add('har-smak');
-          if (window.bkMaal) { window.bkMaal('venteliste_smak', { skjema: kilde, smak: smak, side: location.pathname }); }
-          if (forste) { setTimeout(function () { input.focus({ preventScroll: true }); }, 60); }
-        });
+    smakKnapper.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var paa = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', paa ? 'true' : 'false');
+        var valgt = smakKnapper.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; })
+          .map(function (x) { return x.getAttribute('data-smak'); });
+        smak = valgt.length === 2 ? 'begge' : (valgt[0] || '');
+        if (paa && window.bkMaal) { window.bkMaal('venteliste_smak', { skjema: kilde, smak: b.getAttribute('data-smak'), side: location.pathname }); }
       });
-    }
+    });
 
     function si(tekst, type, html) {
       status.className = 'form__status is-' + type;
@@ -540,8 +537,7 @@
       if (!a) { return; }
       e.preventDefault();
       drop1.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var steg = drop1.querySelector('.form--steg:not(.har-smak) .smak-knapp');
-      var felt = steg || $('input[name="telefon"]', drop1);
+      var felt = $('input[name="telefon"]', drop1);
       if (felt) { setTimeout(function () { felt.focus({ preventScroll: true }); }, 450); }
     });
   }
