@@ -389,6 +389,16 @@
       .catch(function () {});
   }
 
+  /* Én påmelding per bruker. Serveren håndhever det med en informasjonskapsel;
+     her husker vi det i localStorage, så skjemaet viser det med en gang. */
+  var PAAMELDT = 'bk-paameldt';
+  var erPaameldt = function () { try { return !!localStorage.getItem(PAAMELDT); } catch (e) { return false; } };
+  var merkPaameldt = function (ja) {
+    try { if (ja) { localStorage.setItem(PAAMELDT, String(Date.now())); } else { localStorage.removeItem(PAAMELDT); } } catch (e) {}
+  };
+  var ALLEREDE = 'Du står allerede på lista. Det er én påmelding per person, og vi sender SMS-en til nummeret du registrerte. ' +
+    'Feil nummer? <a class="link" href="personvern#avmelding">Meld deg av</a> først, så kan du melde på et nytt.';
+
   $$('form[data-venteliste]').forEach(function (form) {
     var input = $('input[name="telefon"]', form);
     var felle = $('input[name="nettside"]', form);
@@ -423,6 +433,12 @@
       status.textContent = '';
       status.appendChild(el('p', 'form__done', tekst));
       feir(status);
+    }
+
+    if (koblet && erPaameldt()) {
+      form.classList.add('is-done');
+      status.className = 'form__status is-ok';
+      status.innerHTML = '<p class="form__done">' + ALLEREDE + '</p>';
     }
 
     if (!koblet) {
@@ -504,13 +520,28 @@
         .then(function (r) {
           if (r.status === 400) { throw new Error('ugyldig'); }
           if (r.status === 429) { throw new Error('for-mange'); }
+          if (r.status === 409) { throw new Error('allerede'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (d) {
+          merkPaameldt(true);
+          if (d && d.ny === false) {
+            ferdig('Nummeret står allerede på lista, så du er med. Vi sender én SMS når Drop 1 åpner.');
+            return;
+          }
           if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
           if (plassAntall !== null) { plassAntall += 1; visPlasser(); }
           ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen der én vinner får 10 gratis pakker. Vi sender én SMS når Drop 1 åpner.');
         })
         .catch(function (feil) {
           knapp.disabled = false;
+          if (feil.message === 'allerede') {
+            merkPaameldt(true);
+            form.classList.add('is-done');
+            si('<p class="form__done">' + ALLEREDE + '</p>', 'ok', true);
+            return;
+          }
           if (feil.message === 'ugyldig') {
             input.setAttribute('aria-invalid', 'true');
             si('Nummeret ser ikke riktig ut. Skriv inn et norsk mobilnummer med 8 siffer.', 'error');
@@ -583,6 +614,7 @@
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
           avForm.reset();
+          merkPaameldt(false);
           avSi('Ferdig. Sto nummeret på lista, er det nå slettet, og du får ingen SMS fra oss.', 'ok');
         })
         .catch(function (feil) {
