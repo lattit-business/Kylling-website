@@ -6,9 +6,10 @@
      → 400 { feil: 'ugyldig-nummer' }       ikke et norsk mobilnummer
      → 400 { feil: 'samtykke-mangler' }     samtykkeboksen er ikke krysset av
      → 409 { feil: 'allerede-paameldt' }    denne nettleseren har allerede meldt på
-                                            et annet nummer (én påmelding per bruker)
-   Svaret på en vellykket påmelding er { ok: true, ny }, der ny er false når
-   nummeret sto på lista fra før.
+                                            2 andre numre (maks 2 per bruker)
+   Svaret på en vellykket påmelding er { ok: true, ny, mine }, der ny er false
+   når nummeret sto på lista fra før, og mine er hvor mange numre denne
+   nettleseren har meldt på.
    GET  /api/venteliste
      → 200 { antall }                      hvor mange som står på lista (bare tallet,
                                             ingen numre), mellomlagret i 60 sekunder
@@ -41,11 +42,11 @@
    - Bare forespørsler fra egen side (Origin må være samme vert).
    - Et skjult felt («nettside») som bare roboter fyller ut. Fylles det ut,
      svarer vi ok, men lagrer ingenting.
-   - Én påmelding per bruker: etter en påmelding setter serveren den
+   - Maks 2 numre per bruker: etter en påmelding setter serveren den
      nødvendige informasjonskapselen bk_paameldt (HttpOnly, 12 måneder) med en
-     hash av nummeret, aldri selve nummeret. Prøver samme nettleser et annet
-     nummer, svarer vi 409. Samme nummer igjen er greit. Avmelding fjerner
-     kapselen. Siden husker det samme i localStorage («bk-paameldt»).
+     hash av hvert nummer, aldri selve numrene. Prøver samme nettleser et
+     tredje nummer, svarer vi 409. Et nummer som står der fra før er greit.
+     Avmelding tar nummeret ut av kapselen. Siden husker det samme i localStorage («bk-paameldt»).
    - Valgfri grense per IP-adresse hvis Upstash Redis er koblet til (samme
      database som topplista): 10 forsøk per 10 minutter. Bare en hash av
      adressen brukes, aldri selve adressen.
@@ -86,21 +87,24 @@ function normaliserTelefon(verdi) {
   return /^[49]\d{7}$/.test(s) ? '+47' + s : null;
 }
 
-/* Én påmelding per bruker (se toppen). Kapselen holder bare en hash. */
+/* Maks 2 numre per bruker (se toppen). Kapselen holder bare hasher. */
 const KAPSEL = 'bk_paameldt';
+const MAKS_PER_BRUKER = 2;
 const KAPSEL_ALDER = 60 * 60 * 24 * 365;
 
 function nummerHash(telefon, salt) {
   return crypto.createHash('sha256').update('bk-paameldt:' + salt + ':' + telefon).digest('hex').slice(0, 24);
 }
 
+/* Gir listen med hasher (tom liste hvis ingen kapsel) */
 function lesKapsel(req) {
-  const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + KAPSEL + '=([a-f0-9]{24})'));
-  return m ? m[1] : null;
+  const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + KAPSEL + '=([a-f0-9.]+)'));
+  return m ? m[1].split('.').filter((h) => /^[a-f0-9]{24}$/.test(h)).slice(0, MAKS_PER_BRUKER) : [];
 }
 
-function settKapsel(res, verdi) {
-  res.setHeader('Set-Cookie', KAPSEL + '=' + (verdi || '') + '; Path=/; Max-Age=' + (verdi ? KAPSEL_ALDER : 0) +
+function settKapsel(res, hasher) {
+  const verdi = hasher.join('.');
+  res.setHeader('Set-Cookie', KAPSEL + '=' + verdi + '; Path=/; Max-Age=' + (verdi ? KAPSEL_ALDER : 0) +
     '; HttpOnly; Secure; SameSite=Lax');
 }
 
@@ -228,14 +232,17 @@ module.exports = async function venteliste(req, res) {
         console.error('venteliste: sletting feilet, Supabase svarte ' + svar.status + ' ' + tekst.slice(0, 300));
         return send(res, 502, { feil: 'lagring' });
       }
-      if (lesKapsel(req) === nummerHash(telefon, db.nokkel)) { settKapsel(res, null); }
-      return send(res, 200, { ok: true });
+      const igjen = lesKapsel(req).filter((h) => h !== nummerHash(telefon, db.nokkel));
+      settKapsel(res, igjen);
+      return send(res, 200, { ok: true, mine: igjen.length });
     }
 
-    /* Én påmelding per bruker: har nettleseren meldt på et annet nummer, stopp her */
+    /* Maks 2 numre per bruker: har nettleseren alt meldt på 2 andre, stopp her */
     const hash = nummerHash(telefon, db.nokkel);
     const tidligere = lesKapsel(req);
-    if (tidligere && tidligere !== hash) { return send(res, 409, { feil: 'allerede-paameldt' }); }
+    if (!tidligere.includes(hash) && tidligere.length >= MAKS_PER_BRUKER) {
+      return send(res, 409, { feil: 'allerede-paameldt', mine: tidligere.length });
+    }
 
     const kilde = typeof kropp.kilde === 'string' ? kropp.kilde.slice(0, 40) : 'venteliste';
     const rad = { telefon, kilde, samtykke_tid: new Date().toISOString(), samtykke_versjon: SAMTYKKE_VERSJON };
@@ -263,8 +270,9 @@ module.exports = async function venteliste(req, res) {
     }
     const rader = await svar.json().catch(() => null);
     const ny = !Array.isArray(rader) || rader.length > 0;
-    settKapsel(res, hash);
-    return send(res, 200, { ok: true, ny });
+    const mine = tidligere.includes(hash) ? tidligere : tidligere.concat(hash);
+    settKapsel(res, mine);
+    return send(res, 200, { ok: true, ny, mine: mine.length });
   } catch (e) {
     console.error('venteliste: ' + e.message);
     return send(res, 502, { feil: 'lagring' });

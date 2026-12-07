@@ -389,15 +389,16 @@
       .catch(function () {});
   }
 
-  /* Én påmelding per bruker. Serveren håndhever det med en informasjonskapsel;
-     her husker vi det i localStorage, så skjemaet viser det med en gang. */
+  /* Maks 2 numre per bruker. Serveren håndhever det med en informasjonskapsel;
+     her husker vi antallet i localStorage, så skjemaet viser det med en gang. */
   var PAAMELDT = 'bk-paameldt';
-  var erPaameldt = function () { try { return !!localStorage.getItem(PAAMELDT); } catch (e) { return false; } };
-  var merkPaameldt = function (ja) {
-    try { if (ja) { localStorage.setItem(PAAMELDT, String(Date.now())); } else { localStorage.removeItem(PAAMELDT); } } catch (e) {}
+  var MAKS = 2;
+  var mineNumre = function () { try { return parseInt(localStorage.getItem(PAAMELDT), 10) || 0; } catch (e) { return 0; } };
+  var settMine = function (n) {
+    try { if (n > 0) { localStorage.setItem(PAAMELDT, String(n)); } else { localStorage.removeItem(PAAMELDT); } } catch (e) {}
   };
-  var ALLEREDE = 'Du står allerede på lista. Det er én påmelding per person, og vi sender SMS-en til nummeret du registrerte. ' +
-    'Feil nummer? <a class="link" href="personvern#avmelding">Meld deg av</a> først, så kan du melde på et nytt.';
+  var ALLEREDE = 'Du har meldt på 2 numre, og det er maks per person. Vi sender SMS-en til numrene du registrerte. ' +
+    'Feil nummer? <a class="link" href="personvern#avmelding">Meld det av</a> først, så kan du melde på et nytt.';
 
   $$('form[data-venteliste]').forEach(function (form) {
     var input = $('input[name="telefon"]', form);
@@ -435,7 +436,7 @@
       feir(status);
     }
 
-    if (koblet && erPaameldt()) {
+    if (koblet && mineNumre() >= MAKS) {
       form.classList.add('is-done');
       status.className = 'form__status is-ok';
       status.innerHTML = '<p class="form__done">' + ALLEREDE + '</p>';
@@ -520,12 +521,12 @@
         .then(function (r) {
           if (r.status === 400) { throw new Error('ugyldig'); }
           if (r.status === 429) { throw new Error('for-mange'); }
-          if (r.status === 409) { throw new Error('allerede'); }
+          if (r.status === 409) { settMine(MAKS); throw new Error('allerede'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
           return r.json().catch(function () { return {}; });
         })
         .then(function (d) {
-          merkPaameldt(true);
+          settMine(d && typeof d.mine === 'number' ? d.mine : mineNumre() + 1);
           if (d && d.ny === false) {
             ferdig('Nummeret står allerede på lista, så du er med. Vi sender én SMS når Drop 1 åpner.');
             return;
@@ -537,7 +538,6 @@
         .catch(function (feil) {
           knapp.disabled = false;
           if (feil.message === 'allerede') {
-            merkPaameldt(true);
             form.classList.add('is-done');
             si('<p class="form__done">' + ALLEREDE + '</p>', 'ok', true);
             return;
@@ -613,8 +613,11 @@
         .then(function (r) {
           if (r.status === 429) { throw new Error('for-mange'); }
           if (!r.ok) { throw new Error('HTTP ' + r.status); }
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (d) {
           avForm.reset();
-          merkPaameldt(false);
+          settMine(d && typeof d.mine === 'number' ? d.mine : 0);
           avSi('Ferdig. Sto nummeret på lista, er det nå slettet, og du får ingen SMS fra oss.', 'ok');
         })
         .catch(function (feil) {
