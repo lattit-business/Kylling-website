@@ -43,6 +43,9 @@
   "functions": {
     "api/toppliste.js": {
       "includeFiles": "bare-kylling/js/spill/bane.mjs"
+    },
+    "api/bestill.js": {
+      "includeFiles": "bare-kylling/js/content.js"
     }
   },
   "crons": [
@@ -95,6 +98,21 @@
     {
       "source": "/personvern.html",
       "destination": "/personvern",
+      "statusCode": 301
+    },
+    {
+      "source": "/bestill.html",
+      "destination": "/bestill",
+      "statusCode": 301
+    },
+    {
+      "source": "/takk.html",
+      "destination": "/takk",
+      "statusCode": 301
+    },
+    {
+      "source": "/vilkar.html",
+      "destination": "/vilkar",
       "statusCode": 301
     }
   ]

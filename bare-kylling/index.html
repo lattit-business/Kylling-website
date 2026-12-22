@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261206c" />
+<link rel="stylesheet" href="css/style.css?v=20261222" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -66,7 +66,12 @@
 <!-- ============================================================
      INFOSTRIPE – bytt tekst når produktet lanseres
      ============================================================ -->
-<a class="topbar" href="venteliste">
+<a class="topbar" href="bestill" data-butikk-paa hidden>
+  <span class="topbar__tag">Drop 1 er åpen</span>
+  <span class="topbar__text">3, 6 eller 10 pakker, levert på døra i Bergen.</span>
+  <span class="topbar__link">Bestill</span>
+</a>
+<a class="topbar" href="venteliste" data-butikk-av>
   <span class="topbar__tag">Drop 1 kommer snart</span>
   <span class="topbar__text">Lista får kjøpe først. Én vinner får 10 gratis pakker.</span>
   <span class="topbar__link">Sikre plass</span>
@@ -156,7 +161,7 @@
       </picture>
       </span>
 
-      <a class="hero__premie" href="venteliste" aria-label="Vinn 10 pakker. 1 vinner trekkes blant alle på lista til Drop 1.">
+      <a class="hero__premie" href="venteliste" data-butikk-av aria-label="Vinn 10 pakker. 1 vinner trekkes blant alle på lista til Drop 1.">
         <span class="hero__premie-vinn" aria-hidden="true">Vinn</span>
         <b aria-hidden="true">10 pakker</b>
         <span class="hero__premie-sub" aria-hidden="true">1 vinner trekkes</span>
@@ -195,6 +200,20 @@
       <a class="btn btn--ghost btn--lg" href="#smakene">Se de to smakene</a>
       <p class="hero__status"><a class="link" href="om-oss#status">Hvor langt har vi kommet? <span aria-hidden="true">→</span></a></p>
     </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRISER – vises bare når butikken er åpen. Kortene fylles fra
+     bestilling.storrelser i js/content.js (js/main.js, seksjon 3g).
+     ============================================================ -->
+<section class="priser" aria-labelledby="priser-tittel" data-butikk-paa hidden>
+  <div class="shell">
+    <div class="priser__topp">
+      <h2 class="display" id="priser-tittel">Hvor mange vil du ha?</h2>
+      <p>Levert på døra i Bergen, eller hent selv.</p>
+    </div>
+    <div class="priser__liste" data-priser></div>
   </div>
 </section>
 
@@ -558,7 +577,7 @@
     </div>
     <p class="compare__hint" aria-hidden="true">Sveip sidelengs for å se hele tabellen.</p>
     <p class="note">Tallene er avrundede anslag. Kylling, lasagne, burger og pommes frites er regnet ut fra <a class="link" href="https://www.matvaretabellen.no/" rel="noopener">Matvaretabellen</a> (stekt kyllingfilet, frossen kjøpt lasagne, enkel hamburger og en porsjon pommes frites fra gatekjøkken). Proteinbaren er en typisk bar på 55 g, ut fra varedeklarasjonen. Bare Kyllings egne tall, målt i laboratorium, kommer når næringsanalysen er ferdig.</p>
-    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span data-butikk-av>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span><span data-butikk-paa hidden>3, 6 eller 10 pakker, levert på døra i Bergen.</span></p>
   </div>
 </section>
 
@@ -697,7 +716,7 @@
         </div>
       </article>
     </div>
-    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span></p>
+    <p class="drop-nudge"><a class="btn btn--honey" href="venteliste">Sikre plass i Drop 1</a> <span data-butikk-av>Første drop blir lite. Lista får kjøpe først. Én vinner får 10 gratis pakker.</span><span data-butikk-paa hidden>3, 6 eller 10 pakker, levert på døra i Bergen.</span></p>
   </div>
 </section>
 
@@ -813,7 +832,7 @@
       </details>
       <details class="qa">
         <summary><span>Når kan jeg kjøpe den?</span></summary>
-        <div class="qa__body"><p>Produktet er ikke i salg ennå. <a href="venteliste">Sett deg på lista</a>, så får du beskjed så snart vi vet når og hvor.</p></div>
+        <div class="qa__body"><p data-butikk-av>Produktet er ikke i salg ennå. <a href="venteliste">Sett deg på lista</a>, så får du beskjed så snart vi vet når og hvor.</p><p data-butikk-paa hidden>Nå. <a href="bestill">Bestill 3, 6 eller 10 pakker</a>, så leverer vi på døra i Bergen, eller du henter selv.</p></div>
       </details>
     </div>
 
@@ -828,13 +847,15 @@
 <section class="launch launch--band" id="lansering" aria-labelledby="launch-tittel">
   <div class="shell launch__inner">
     <div class="launch__copy">
-      <p class="kicker">Kommer snart</p>
-      <h2 class="display launch__h2" id="launch-tittel">Vil du smake først?</h2>
-      <p class="launch__lead">
+      <p class="kicker" data-butikk-av>Kommer snart</p>
+      <h2 class="display launch__h2" id="launch-tittel">Vil du smake<span data-butikk-av> først</span>?</h2>
+      <p class="launch__lead" data-butikk-paa hidden>3, 6 eller 10 pakker, levert på døra i Bergen. Bestillingen tar et minutt.</p>
+      <a class="btn btn--ink btn--lg" href="bestill" data-butikk-paa hidden>Bestill</a>
+      <p class="launch__lead" data-butikk-av>
         Én SMS når Drop 1 åpner. Du kjøper før alle andre, og én på lista vinner 10 gratis pakker.
       </p>
 
-      <form class="form form--drop" id="venteliste" data-venteliste data-kilde="forside" novalidate>
+      <form class="form form--drop" id="venteliste" data-butikk-av data-venteliste data-kilde="forside" novalidate>
         <div class="form__plasser" data-plasser hidden>
           <p class="form__plasser-tekst"><b data-plasser-tekst></b></p>
           <span class="plassbar" aria-hidden="true"><i data-plasser-fyll></i></span>
@@ -922,7 +943,9 @@
         <a href="./#naering">Næringsinnhold</a>
         <a href="om-oss">Om oss</a>
         <a href="faq">Spørsmål og svar</a>
-        <a href="venteliste">Venteliste</a>
+        <a href="venteliste" data-butikk-av>Venteliste</a>
+        <a href="bestill" data-butikk-paa hidden>Bestill</a>
+        <a href="vilkar" data-butikk-paa hidden>Salgsvilkår</a>
         <a class="foot__spill" href="spill">Spillet: Veien til Jobbsenteret</a>
       </nav>
       <div class="foot__nav">
@@ -941,7 +964,7 @@
 
     <div class="foot__base">
       <p>Bare Kylling &middot; Lars Martens Dolven &middot; Bergen. Enkeltpersonforetak, org.nr. 838 832 792.</p>
-      <p>Produktet er ikke i salg ennå.</p>
+      <p data-butikk-av>Produktet er ikke i salg ennå.</p>
     </div>
   </div>
 </footer>
@@ -949,7 +972,7 @@
 
 <a class="sticky-cta" href="venteliste">Sikre plass i Drop 1</a>
 
-<script src="js/content.js?v=20261206c"></script>
-<script src="js/main.js?v=20261206c"></script>
+<script src="js/content.js?v=20261222"></script>
+<script src="js/main.js?v=20261222"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261206c" />
+<link rel="stylesheet" href="css/style.css?v=20261222" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -52,7 +52,12 @@
 <!-- ============================================================
      INFOSTRIPE – bytt tekst når produktet lanseres
      ============================================================ -->
-<a class="topbar" href="venteliste">
+<a class="topbar" href="bestill" data-butikk-paa hidden>
+  <span class="topbar__tag">Drop 1 er åpen</span>
+  <span class="topbar__text">3, 6 eller 10 pakker, levert på døra i Bergen.</span>
+  <span class="topbar__link">Bestill</span>
+</a>
+<a class="topbar" href="venteliste" data-butikk-av>
   <span class="topbar__tag">Drop 1 kommer snart</span>
   <span class="topbar__text">Lista får kjøpe først. Én vinner får 10 gratis pakker.</span>
   <span class="topbar__link">Sikre plass</span>
@@ -136,6 +141,7 @@
     <h2 id="kort">Kort fortalt</h2>
     <ul>
       <li>Setter du deg på <strong>ventelista</strong>, lagrer vi mobilnummeret ditt og sender deg <strong>én SMS</strong> når Bare Kylling lanserer. Ingenting mer. Etterpå sletter vi nummeret.</li>
+      <li><strong>Bestiller</strong> du kylling, bruker vi navnet, adressen og kontaktinfoen din til å levere den. Betalingen går gjennom Stripe, og vi ser aldri kortnummeret.</li>
       <li>Skriver du et <strong>kallenavn i spillet</strong>, vises kallenavnet og poengene dine på en felles toppliste.</li>
       <li><strong>Statistikk</strong> (Google Analytics og Vercel) slår vi bare på hvis du sier ja i banneret. Sier du nei, lastes ingen av dem.</li>
       <li>Vi selger aldri opplysninger.</li>
@@ -158,6 +164,18 @@
     <p>Du får ingen andre meldinger, nummeret brukes ikke til noe annet, og det selges ikke og deles ikke med andre. Du kan trekke samtykket når som helst, og da sletter vi nummeret. Å trekke samtykket påvirker ikke det vi gjorde før du trakk det.</p>
     <h3>Vern mot spam</h3>
     <p>For å stoppe roboter som sender inn mange numre, teller vi forsøk per IP-adresse i ti minutter. Vi lagrer ikke selve IP-adressen, bare en hash (en enveis kode) av den. En hash er ikke helt anonym, så vi behandler den som en personopplysning. Grunnlaget er vår berettigede interesse i å holde lista fri for misbruk (artikkel 6 nr. 1 bokstav f).</p>
+
+    <h2 id="bestilling">Når du bestiller</h2>
+    <h3>Hva vi lagrer</h3>
+    <ul>
+      <li>Navn, e-post og mobilnummer.</li>
+      <li>Adressen, hvis du vil ha levering på døra.</li>
+      <li>Hva du bestilte, hva det kostet, og når.</li>
+    </ul>
+    <h3>Hvorfor, og hvilket grunnlag</h3>
+    <p>Vi trenger opplysningene for å levere det du har bestilt, og for å gi beskjed om leveringen (personvernforordningen artikkel 6 nr. 1 bokstav b). Kjøpet må også stå i regnskapet, og det er en plikt etter bokføringsloven (artikkel 6 nr. 1 bokstav c). Vi bruker dem ikke til reklame.</p>
+    <p>Opplysningene ligger hos betalingsleverandøren <strong>Stripe</strong>. Kortnummeret skriver du inn på Stripes egen side, så det kommer aldri til oss. Stripe bruker også opplysninger om betalingen på eget ansvar, blant annet for å stoppe svindel. Les <a href="https://stripe.com/no/privacy" rel="noopener">personvernerklæringen til Stripe</a>.</p>
+    <p>For å stoppe roboter teller vi forsøk per IP-adresse i ti minutter, på samme måte som for ventelista.</p>
 
     <h2 id="spillet">Spillet «Veien til Jobbsenteret»</h2>
     <h3>Hva vi lagrer</h3>
@@ -198,6 +216,7 @@
         <tbody>
           <tr><td><code>bk-samtykke-3</code></td><td>Husker hva du svarte i banneret, så du slipper å svare på hvert besøk.</td><td>Til du endrer valget. Vi spør på nytt etter 12 måneder.</td></tr>
           <tr><td><code>bk-paameldt</code> og informasjonskapselen <code>bk_paameldt</code></td><td>Husker at du har meldt deg på ventelista, så hver person registrerer maks 2 numre. Kapselen inneholder en kryptografisk hash av hvert nummer, aldri selve numrene.</td><td>12 måneder, eller til du melder deg av.</td></tr>
+          <tr><td><code>bk-bestilling</code> (<em>sessionStorage</em>)</td><td>Husker valgene og adressen i bestillingen, så du slipper å fylle ut på nytt hvis du går tilbake fra betalingen.</td><td>Til du har bestilt eller lukker fanen.</td></tr>
           <tr><td><code>bk-spill-…</code></td><td>Spillet: rekord, kallenavn, lyd av eller på, pynt og pakker du har kjøpt, merker og en tilfeldig enhetsnøkkel. Kallenavnet sendes med når du sender inn en runde. Enhetsnøkkelen sendes også med, men lagres ikke hos oss.</td><td>Til du tømmer nettstedsdata.</td></tr>
         </tbody>
       </table>
@@ -224,6 +243,7 @@
         <thead><tr><th scope="col">Leverandør</th><th scope="col">Hva de gjør</th><th scope="col">Hvor</th></tr></thead>
         <tbody>
           <tr><td>Supabase Inc. (USA)</td><td>Database for ventelista</td><td>Datasenter i EU. Selskapet kan få tilgang fra USA.</td></tr>
+          <tr><td>Stripe Payments Europe Ltd. (Irland)</td><td>Betaling og oversikt over bestillingene</td><td>EU og USA.</td></tr>
           <tr><td>Upstash Inc. (USA)</td><td>Database for topplista og spamvernet</td><td>Datasenter i EU (Frankfurt). Selskapet kan få tilgang fra USA.</td></tr>
           <tr><td>Google Ireland Ltd. (EU/USA)</td><td>Google Analytics 4 og Google Tag Manager: statistikk, og måling av annonser hvis du har sagt ja til det. Bare etter samtykke.</td><td>EU. Google LLC i USA kan få tilgang.</td></tr>
           <tr><td>Vercel Inc. (USA)</td><td>Drift av nettsiden, serverfunksjoner og besøksstatistikk</td><td>Globalt nettverk; serverfunksjonene kjører i én valgt region.</td></tr>
@@ -240,6 +260,7 @@
         <thead><tr><th scope="col">Opplysning</th><th scope="col">Slettes</th></tr></thead>
         <tbody>
           <tr><td>Mobilnummer på ventelista</td><td>Senest 30 dager etter at lanserings-SMS-en er sendt. Lanserer vi ikke innen 12 måneder etter at du meldte deg på, sletter vi nummeret ditt da. Melder du deg av, slettes det med en gang.</td></tr>
+          <tr><td>Bestillinger</td><td>Fem år etter slutten av året du handlet, fordi bokføringsloven krever det.</td></tr>
           <tr><td>Kallenavn og poeng på topplista</td><td>Når resultatet faller ut av de 100 beste, eller når du ber oss om det. Dagens liste slettes etter tre dager.</td></tr>
           <tr><td>Spillbillett for én runde</td><td>Etter to timer.</td></tr>
           <tr><td>Hash av IP-adresse (spamvern)</td><td>Etter noen minutter.</td></tr>
@@ -285,7 +306,7 @@
 
     <h2 id="endringer">Endringer</h2>
     <p>Endrer vi hva vi lagrer eller hvorfor, oppdaterer vi denne siden. Gjelder endringen ventelista, ber vi om nytt samtykke før vi bruker nummeret ditt til noe nytt.</p>
-    <p class="juss__dato">Sist oppdatert 4. desember 2026.</p>
+    <p class="juss__dato">Sist oppdatert 22. desember 2026.</p>
 
   </div>
 </section>
@@ -322,7 +343,9 @@
         <a href="./#naering">Næringsinnhold</a>
         <a href="om-oss">Om oss</a>
         <a href="faq">Spørsmål og svar</a>
-        <a href="venteliste">Venteliste</a>
+        <a href="venteliste" data-butikk-av>Venteliste</a>
+        <a href="bestill" data-butikk-paa hidden>Bestill</a>
+        <a href="vilkar" data-butikk-paa hidden>Salgsvilkår</a>
         <a class="foot__spill" href="spill">Spillet: Veien til Jobbsenteret</a>
       </nav>
       <div class="foot__nav">
@@ -341,13 +364,13 @@
 
     <div class="foot__base">
       <p>Bare Kylling &middot; Lars Martens Dolven &middot; Bergen. Enkeltpersonforetak, org.nr. 838 832 792.</p>
-      <p>Produktet er ikke i salg ennå.</p>
+      <p data-butikk-av>Produktet er ikke i salg ennå.</p>
     </div>
   </div>
 </footer>
 <!-- BK:FELLES bunn END -->
 
-<script src="js/content.js?v=20261206c"></script>
-<script src="js/main.js?v=20261206c"></script>
+<script src="js/content.js?v=20261222"></script>
+<script src="js/main.js?v=20261222"></script>
 </body>
 </html>

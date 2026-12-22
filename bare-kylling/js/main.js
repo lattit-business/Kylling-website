@@ -311,15 +311,33 @@
     }
   }
 
-  /* 3g. CTA-er bytter tekst når butikken åpner */
+  /* 3g. Hovedbryteren (config.butikkAktiv, og ikke utsolgt): er butikken åpen, vises alt med
+         data-butikk-paa, det med data-butikk-av skjules, og knappene som gikk
+         til ventelista, går til /bestill. */
+  var aapen = !!CFG.butikkAktiv && !(BK.bestilling && BK.bestilling.utsolgt);
+  $$('[data-butikk-paa]').forEach(function (n) { n.hidden = !aapen; });
+  $$('[data-butikk-av]').forEach(function (n) { n.hidden = aapen; });
   if (CFG.cta) {
-    var c = CFG.butikkAktiv ? CFG.cta.medButikk : CFG.cta.utenButikk;
+    var c = aapen ? CFG.cta.medButikk : CFG.cta.utenButikk;
     if (c) {
-      $$('.nav__cta, .menu__cta, .sticky-cta').forEach(function (a) {
+      $$('.nav__cta, .menu__cta, .sticky-cta' + (aapen ? ', a.btn[href="venteliste"]:not([data-behold])' : '')).forEach(function (a) {
         a.textContent = c.tekst;
         a.setAttribute('href', c.href);
       });
     }
+  }
+  var priser = $('[data-priser]');
+  if (priser && BK.bestilling) {
+    var kr = function (n) { return n.toLocaleString('nb-NO', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' kr'; };
+    BK.bestilling.storrelser.forEach(function (s) {
+      var a = el('a', 'priser__kort');
+      a.href = 'bestill?antall=' + s.antall;
+      a.appendChild(el('b', null, s.antall + ' pakker'));
+      a.appendChild(el('b', null, kr(s.pris)));
+      a.appendChild(el('span', null, s.antall >= BK.bestilling.levering.gratisFra ? 'Gratis levering' : 'Levering ' + kr(BK.bestilling.levering.pris)));
+      a.appendChild(el('span', null, kr(Math.round(s.pris / s.antall * 100) / 100) + ' per pakke'));
+      priser.appendChild(a);
+    });
   }
 
   /* ---------------------------------------------------------------------------
@@ -380,7 +398,7 @@
       c.hidden = false;
     });
   }
-  if (koblet && $('[data-plasser]') && window.fetch) {
+  if (koblet && !aapen && $('[data-plasser]') && window.fetch) {
     fetch(CFG.ventelisteEndepunkt, { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -1240,6 +1258,8 @@
       var klasser = (a.className || '').trim().split(/\s+/); var plassering = klasser[klasser.length - 1] || 'lenke';
       if (/^venteliste(\?|#|$)/.test(href) || /^\/venteliste(\?|#|$)/.test(href)) {
         window.bkMaal('venteliste_klikk', { plassering: plassering, side: location.pathname });
+      } else if (/^bestill(\?|#|$)/.test(href)) {
+        window.bkMaal('bestill_klikk', { plassering: plassering, side: location.pathname });
       } else if (href.indexOf('mailto:') === 0) {
         window.bkMaal('kontakt_epost_klikk', { plassering: plassering, side: location.pathname });
       } else if (/tiktok\.com|instagram\.com/.test(href)) {

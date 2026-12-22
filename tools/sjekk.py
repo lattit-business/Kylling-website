@@ -64,6 +64,7 @@ def blokk(html: str, navn: str):
 
 def normaliser(s: str) -> str:
     s = re.sub(r'\s*aria-current="page"', "", s)
+    s = re.sub(r'data-kilde="[^"]*"', "", s)  # hvert ventelisteskjema har sin egen kilde
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -79,6 +80,9 @@ def fiks() -> None:
             if ref is None or egen is None:
                 continue
             ny = ref
+            kilde = re.search(r'data-kilde="[^"]*"', egen)
+            if kilde:
+                ny = re.sub(r'data-kilde="[^"]*"', kilde.group(0), ny)
             if navn == "topp":
                 ny = ny.replace(f'<a href="{adresse(p.name)}">', f'<a href="{adresse(p.name)}" aria-current="page">')
             # Bytt bare ut området mellom markørene (en tom blokk må ikke treffe
@@ -113,7 +117,7 @@ def main() -> int:
         for fil, s in html.items():
             b = blokk(s, navn)
             if b is None:
-                if navn == "cta" and fil in ("venteliste.html", "404.html", "spill.html", "personvern.html"):
+                if navn == "cta" and fil in ("venteliste.html", "404.html", "spill.html", "personvern.html", "bestill.html", "takk.html", "vilkar.html"):
                     continue
                 feil.append(f"{fil}: mangler blokk BK:FELLES {navn}")
             elif normaliser(b) != normaliser(ref):
