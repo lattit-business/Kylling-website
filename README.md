@@ -195,6 +195,38 @@ Testene kjøres uten Supabase (fetch byttes ut med en falsk tabell):
 node tools/test-venteliste.js
 ```
 
+## Bestilling (Stripe)
+
+`/bestill` viser kjøpsboksen, [`api/bestill.js`](api/bestill.js) starter betalingen
+hos Stripe, og `/takk` viser kvitteringen. Alt du endrer, ligger i `bestilling` og
+`config.butikkAktiv` i [`bare-kylling/js/content.js`](bare-kylling/js/content.js):
+priser, leveringspris, postnumre, hentested, frist og leveringsdag.
+
+**Koble til Stripe (én gang)**
+
+1. Lag kontoen på stripe.com og hent nøklene under *Developers → API keys*.
+2. Vercel → prosjektet → *Settings → Environment Variables* → `STRIPE_SECRET_KEY`:
+   `sk_test_…` for **Preview** og `sk_live_…` for **Production**. Aldri i koden.
+3. Kjør en ny deploy. Uten nøkkel sier siden at betalingen ikke er koblet til. En
+   live-nøkkel virker bare på den ekte siden.
+4. Test på prøvesiden med kortet `4242 4242 4242 4242`.
+
+**Åpne et drop**
+
+1. Fyll inn `drop`, `frist` og `leveringsdag`, og sett `butikkAktiv: true`.
+2. Det kan ikke gå mer enn 7 dager fra første bestilling til levering. Da slipper
+   banken vanligvis reservasjonen.
+3. Er alt solgt, setter du `utsolgt: true`. Siden teller ikke pakker selv.
+4. Når fristen er ute, setter du `butikkAktiv: false`.
+
+**På leveringsdagen**
+
+I Stripe → *Payments* ligger hver bestilling som *Uncaptured*. Smak og adresse står
+under *Metadata*, navn og telefon på selve betalingen. Trykk **Capture** når
+kyllingen er levert, eller **Cancel** hvis den ikke blir det.
+
+Tester uten ekte Stripe: `node tools/test-bestill.js`
+
 ## Personvern (GDPR) – databehandlere og dataregion
 
 Personvernerklæringen ligger i

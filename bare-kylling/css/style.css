@@ -2626,3 +2626,158 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'><path d='M20 3C10 3 3 20 3 32a17 17 0 0 0 34 0C37 20 30 3 20 3z' fill='%23FAF8F3' stroke='%2311110F' stroke-width='3'/><path d='M12 30l4-4 4 4 4-4 4 4' fill='none' stroke='%2311110F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center / contain;
 }
 @media (prefers-reduced-motion: reduce) { .anim .form--drop .plassbar i::after { animation: none; } }
+
+/* =============================================================================
+   BESTILLING — /bestill, /takk og prisene på forsiden
+   ============================================================================= */
+.kjop { display: grid; }
+.kjop__scene { background: var(--honey); color: var(--ink); }
+.kjop__fast { display: flex; flex-direction: column; padding: .9rem var(--gut) 1rem; }
+.kjop__innhold {
+  margin-top: .5rem;
+  font-family: var(--display); font-weight: 900; font-stretch: var(--condensed);
+  font-size: clamp(1.25rem, 2.6vw, 2.2rem); line-height: 1; letter-spacing: -.01em; text-align: center;
+}
+
+/* Stabelen: én pakke per bestilt pakke. JS setter plassen, CSS flytter dem. */
+.stabel { position: relative; height: clamp(11rem, 26svh, 15rem); }
+.stabel__pakke { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; perspective: 900px; }
+.er-klar .stabel__pakke { transition: transform .5s var(--ease-ut), width .5s var(--ease-ut), height .5s var(--ease-ut), opacity .25s var(--ease); }
+.stabel__pakke.er-borte { opacity: 0; }
+.stabel__side {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  backface-visibility: hidden; filter: drop-shadow(0 6px 7px rgba(17, 17, 15, .22));
+}
+.er-klar .stabel__side { transition: transform .5s var(--ease-ut); }
+.stabel__side--chili-lime { transform: rotateY(180deg); }
+.er-chili .stabel__side--salt-pepper { transform: rotateY(-180deg); }
+.er-chili .stabel__side--chili-lime { transform: rotateY(0); }
+
+.kjop__valg { padding: clamp(1.6rem, 4vw, 3rem) var(--gut) clamp(2.5rem, 6vw, 5rem); }
+.kjop__skjema, .kjop__stengt { max-width: 36rem; }
+.kjop__h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 1.2rem; }
+.kjop__ingress { font-size: var(--fs-lead); margin-bottom: 1.5rem; }
+.kjop__h2 { padding: 0; margin-bottom: .8rem; font-family: var(--display); font-weight: 900; font-stretch: var(--condensed); font-size: 1.6rem; line-height: 1.05; letter-spacing: -.01em; }
+.kjop__felt { border: 0; margin: 0 0 clamp(1.8rem, 4vw, 2.5rem); padding: 0; min-width: 0; }
+.kjop__melding { margin-bottom: 1.4rem; padding: .85rem 1.1rem; background: var(--ink); color: var(--cream); border-radius: var(--r-sm); font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.kjop__tips { margin-top: .75rem; font-size: .95rem; font-weight: 700; }
+.kjop__dag { margin-top: 1rem; font-weight: 700; }
+
+/* Valgkort: en radioknapp som fyller hele kortet */
+.valg { position: relative; display: block; cursor: pointer; }
+.valg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.valg__boks {
+  display: flex; align-items: center; gap: .55rem; height: 100%; min-height: 54px;
+  padding: .7rem .95rem; background: var(--cream-hi); border: 2px solid var(--ink); border-radius: 14px;
+  font-weight: 800; line-height: 1.2; transition: background-color .15s var(--ease);
+}
+.valg__boks--to { flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; }
+.valg__boks--to span { font-weight: 600; font-size: .92rem; }
+.valg input:checked + .valg__boks { background: var(--honey); box-shadow: inset 0 0 0 2px var(--ink); }
+.valg input:focus-visible + .valg__boks { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .valg:hover input:not(:checked) + .valg__boks { background: var(--beige); } }
+.dot--miks { background: linear-gradient(90deg, var(--forest) 50%, #D62820 50%); }
+
+.storrelser { display: grid; gap: .6rem; }
+.storrelse { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .1rem 1rem; }
+.storrelse__navn { font-size: .92rem; font-weight: 700; }
+.storrelse__antall { grid-row: 2; font-size: 1.2rem; }
+.storrelse__pris { grid-area: 1 / 2; text-align: right; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.storrelse__per { grid-area: 2 / 2; text-align: right; font-weight: 600; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.storrelse__merke { display: inline-block; margin: -.2rem 0 -.2rem .35rem; padding: .1rem .55rem; background: var(--forest); color: var(--cream); border-radius: var(--pill); font-size: .78rem; font-weight: 800; }
+
+.smaksvalg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.smaksvalg .valg:last-child { grid-column: 1 / -1; }
+.leveringsvalg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+
+/* Fordelingen i en miks: grønt er Salt & Pepper, rødt er Chili & Lime */
+.fordeling { margin-top: 1.1rem; }
+.fordeling__tekst { display: flex; justify-content: space-between; gap: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fordeling__spak {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer;
+  --andel: .5; --stopp: calc(17px + (100% - 34px) * var(--andel));
+  --spor: linear-gradient(90deg, var(--forest) var(--stopp), #D62820 var(--stopp));
+}
+.fordeling__spak::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: var(--spor); }
+.fordeling__spak::-moz-range-track { height: 14px; border-radius: 7px; background: var(--spor); }
+.fordeling__spak::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -10px; border: 2px solid var(--ink); border-radius: 50%; background: var(--cream-hi); box-shadow: 0 2px 5px rgba(17, 17, 15, .3); }
+.fordeling__spak::-moz-range-thumb { box-sizing: border-box; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; background: var(--cream-hi); box-shadow: 0 2px 5px rgba(17, 17, 15, .3); }
+.fordeling__spak:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+
+.adresse { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: .9rem .7rem; margin-top: 1.2rem; }
+.felt--bred { grid-column: 1 / -1; }
+.felt label { display: block; margin-bottom: .3rem; font-weight: 700; font-size: .95rem; }
+.felt__valgfri { font-weight: 500; color: var(--ink-soft); }
+.felt .form__input { border-radius: 14px; min-height: 52px; padding: .7rem 1rem; }
+.felt__feil { margin-top: .4rem; font-size: .92rem; font-weight: 700; color: #7A3218; }
+.felt__feil:empty { display: none; }
+.felt__feil.felt--bred { margin-top: -.3rem; }
+.felt__feil.er-ok { color: var(--forest); }
+.hentested { display: flex; gap: .8rem; align-items: flex-start; margin-top: 1.2rem; line-height: 1.45; }
+.hentested .icon { flex: none; width: 28px; height: 28px; }
+
+.sum { border-top: var(--edge); padding-top: 1.1rem; }
+.sum__linjer { display: grid; gap: .35rem; }
+.sum__linjer > div { display: flex; justify-content: space-between; gap: 1rem; }
+.sum__linjer dd { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.sum__linjer .sum__totalt { align-items: baseline; font-family: var(--display); font-weight: 900; font-stretch: var(--condensed); font-size: 1.9rem; line-height: 1.15; }
+.sum__linjer .sum__totalt dd { font-weight: 900; white-space: nowrap; }
+.sum__knapp { width: 100%; margin-top: 1rem; border-radius: 14px; }
+.sum__knapp:disabled, .kjopsbar .btn:disabled { opacity: .6; cursor: default; }
+.sum__fint { margin-top: 1rem; font-size: .88rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* Mobil: summen følger med nederst */
+.kjopsbar {
+  position: fixed; inset: auto 0 0; z-index: 80;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem var(--gut) max(.7rem, env(safe-area-inset-bottom)); background: var(--ink); color: var(--cream);
+}
+.kjopsbar p { display: grid; line-height: 1.25; font-size: .88rem; }
+.kjopsbar b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.kjopsbar .btn { border-radius: 14px; flex: none; }
+body.meny-apen .kjopsbar { display: none; }
+
+.kjopsinfo { background: var(--cream-hi); }
+.kjopsinfo__grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.kjopsinfo h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem; }
+.kjopsinfo__decl { display: grid; gap: .8rem; margin-top: 1.5rem; }
+
+.takk { min-height: 70svh; display: flex; align-items: center; }
+.takk__inner { display: grid; gap: 2rem; align-items: center; }
+.takk__sum { max-width: 30rem; padding-top: 1rem; border-top: var(--edge); }
+.takk__lenker { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.8rem; }
+
+/* Forsiden: prisene rett under toppen */
+.priser { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.priser__topp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.4rem; }
+.priser__liste { display: grid; gap: .7rem; }
+.priser__kort { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .1rem 1rem; padding: 1rem 1.2rem; background: var(--cream-hi); border: var(--edge); border-radius: var(--r); transition: background-color .15s var(--ease); }
+.priser__kort b { font-family: var(--display); font-weight: 900; font-stretch: var(--condensed); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.01em; }
+.priser__kort span { font-size: .95rem; font-weight: 600; }
+.priser__kort b:nth-of-type(2), .priser__kort span:nth-of-type(2) { text-align: right; }
+.priser__kort span { grid-row: 2; }
+.priser__kort:hover { background: var(--honey); }
+.flavor__bestill { margin-top: 1.4rem; }
+
+@media (min-width: 640px) {
+  .storrelser { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .storrelse { grid-template-columns: minmax(0, 1fr); align-content: start; gap: .15rem; padding: 1rem; }
+  .storrelse__navn, .storrelse__antall, .storrelse__pris, .storrelse__per { grid-area: auto; text-align: left; }
+  .storrelse__pris { margin-top: .5rem; font-size: 1.5rem; }
+  .smaksvalg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .smaksvalg .valg:last-child { grid-column: auto; }
+  .priser__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .kjop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kjop__fast { position: sticky; top: 78px; height: calc(100svh - 122px); max-height: 60rem; padding: 2rem 2rem 2.5rem; }
+  .stabel { flex: 1; height: auto; min-height: 0; }
+  .kjop__valg { padding-inline: clamp(2rem, 5vw, 5rem) var(--gut); }
+  .kjopsbar { display: none; }
+  .kjopsinfo__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .takk__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .takk .stabel { height: 30rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .er-klar .stabel__pakke, .er-klar .stabel__side { transition: none; }
+}

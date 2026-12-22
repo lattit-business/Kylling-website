@@ -16,7 +16,7 @@
      3. Sett config.devModus = false før publisering.
    ============================================================================= */
 
-window.BK = {
+(typeof window !== 'undefined' ? window : globalThis).BK = {
 
   /* ---------------------------------------------------------------------------
      1. KONFIGURASJON
@@ -45,14 +45,45 @@ window.BK = {
       kontakt: null
     },
 
-    /* Sett til true når produktet er i salg. Da bytter alle hoved-CTA-er til
-       teksten i cta.medButikk. Nettsiden har ingen handlekurv – lenken bør gå
-       til en side som forteller hvor produktet selges.                        */
-    butikkAktiv: false,
+    /* HOVEDBRYTEREN FOR SALGET.
+       true  = bestillingen på /bestill er åpen, og alle knappene på nettstedet
+               går dit. Alt merket data-butikk-paa vises, data-butikk-av skjules.
+       false = ventelista er hovedvalget, og /bestill sier at det er stengt.
+       Serveren (api/bestill.js) leser den samme bryteren, så ingen kan betale
+       når den står på false.                                                   */
+    butikkAktiv: true,
     cta: {
-      medButikk: { tekst: 'Se hvor du får kjøpt den', href: 'faq#kjop' },
+      medButikk: { tekst: 'Bestill', href: 'bestill' },
       utenButikk: { tekst: 'Sikre plass i Drop 1', href: 'venteliste' }
     }
+  },
+
+  /* ---------------------------------------------------------------------------
+     1b. BESTILLING — priser, levering og drop
+     Leses av /bestill, forsiden og api/bestill.js. Serveren regner alltid ut
+     summen herfra, aldri fra det nettleseren sender.
+     Beløpet reserveres på kortet ved bestilling og trekkes på leveringsdagen
+     (se «Bestilling (Stripe)» i README.md). En reservasjon varer som regel i
+     7 dager, så det må ikke gå mer enn det fra første bestilling til levering.
+     --------------------------------------------------------------------------- */
+  bestilling: {
+    drop: 'Drop 1',
+    utsolgt: false,          /* true når alle pakkene er bestilt */
+    frist: null,             /* f.eks. 'tirsdag 12. januar kl. 23.59' */
+    leveringsdag: null,      /* f.eks. 'onsdag 13. og torsdag 14. januar, kl. 17 til 21' */
+
+    /* Priser i hele kroner, inkludert mva. Bestemt av Lars 2026-12-22. */
+    storrelser: [
+      { navn: 'Liten',  antall: 3,  pris: 199 },
+      { navn: 'Medium', antall: 6,  pris: 379 },
+      { navn: 'Stor',   antall: 10, pris: 599 }
+    ],
+    forhandsvalgt: 10,
+
+    levering: { pris: 29, gratisFra: 8 },
+    /* Postnumrene i Bergen kommune, fra og med til og med (Kartverket, 2026-12-22) */
+    omrader: [[5003, 5184], [5221, 5268]],
+    hentested: 'Kalfarveien 108A, 5022 Bergen'
   },
 
   /* ---------------------------------------------------------------------------
@@ -170,3 +201,6 @@ window.BK = {
     }
   }
 };
+
+/* Serveren (api/bestill.js) leser den samme fila */
+if (typeof module !== 'undefined') { module.exports = globalThis.BK; }
