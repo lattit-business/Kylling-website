@@ -27,6 +27,17 @@ alter table public.venteliste add column if not exists samtykke_tid     timestam
 alter table public.venteliste add column if not exists samtykke_versjon text;
 
 -- -----------------------------------------------------------------------------
+-- Hvor mange pakker hver enkelt ville kjøpt (lagt til 2026-12-24). Trygt å kjøre
+-- flere ganger. Tomt felt = ikke svart, 0 = for dyrt. Til kolonnen finnes, stiller
+-- nettsiden ikke spørsmålet.
+-- -----------------------------------------------------------------------------
+alter table public.venteliste add column if not exists pakker smallint check (pakker in (0, 3, 6, 10));
+
+-- Se hvor mye som er ønsket, i pakker og kilo:
+--      select count(*) as paa_lista, count(pakker) as har_svart, count(*) filter (where pakker = 0) as for_dyrt,
+--             sum(pakker) as pakker, round(sum(pakker) * 0.113, 1) as kilo from public.venteliste;
+
+-- -----------------------------------------------------------------------------
 -- Sletting etter lagringstiden i personvernerklæringen (bare-kylling/personvern.html).
 -- Kjøres for hånd i SQL Editor. Ikke kjør dette før du mener det – det kan ikke angres.
 --

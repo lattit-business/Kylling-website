@@ -9,15 +9,29 @@ const path = require('path');
 const FIL = path.join(__dirname, '..', 'api', 'venteliste.js');
 
 /* Falsk Supabase (+ valgfri Upstash for grensen per IP) */
-let rader, kall, redis, supabaseNede, utenSamtykkeKolonner;
-function nullstill() { rader = new Map(); kall = []; redis = new Map(); supabaseNede = false; utenSamtykkeKolonner = false; }
+let rader, kall, redis, supabaseNede, utenSamtykkeKolonner, utenPakker;
+function nullstill() {
+  rader = new Map(); kall = []; redis = new Map();
+  supabaseNede = false; utenSamtykkeKolonner = false; utenPakker = false;
+}
 
 global.fetch = async (url, opts) => {
   kall.push({ url, opts });
   if (url.includes('/rest/v1/venteliste')) {
     if (supabaseNede) { return { ok: false, status: 500, text: async () => 'nede' }; }
     if (opts.method === 'HEAD') {
-      return { ok: true, status: 200, headers: { get: (k) => (k === 'content-range' ? '0-0/' + rader.size : null) }, text: async () => '' };
+      const m = url.match(/[?&]pakker=eq\.(\d+)/);
+      if (m && utenPakker) { return { ok: false, status: 400, headers: { get: () => null }, text: async () => '' }; }
+      const n = m ? [...rader.values()].filter((r) => r.pakker === Number(m[1])).length : rader.size;
+      return { ok: true, status: 200, headers: { get: (k) => (k === 'content-range' ? '*/' + n : null) }, text: async () => '' };
+    }
+    if (opts.method === 'PATCH') {
+      if (utenPakker) {
+        return { ok: false, status: 400, text: async () => '{"code":"PGRST204","message":"Could not find the \'pakker\' column"}' };
+      }
+      const rad = rader.get(decodeURIComponent(url.split('telefon=eq.')[1]));
+      if (rad) { Object.assign(rad, JSON.parse(opts.body)); }
+      return { ok: true, status: 204, text: async () => '' };
     }
     if (opts.method === 'DELETE') {
       const nr = decodeURIComponent(url.split('telefon=eq.')[1]);
@@ -28,8 +42,10 @@ global.fetch = async (url, opts) => {
     if (utenSamtykkeKolonner && 'samtykke_tid' in kropp) {
       return { ok: false, status: 400, text: async () => '{"code":"PGRST204","message":"Could not find the \'samtykke_tid\' column"}' };
     }
-    if (!rader.has(kropp.telefon)) { rader.set(kropp.telefon, kropp); }
-    return { ok: true, status: 201, text: async () => '' };
+    /* return=representation: bare rader som faktisk ble lagt inn kommer tilbake */
+    const ny = !rader.has(kropp.telefon);
+    if (ny) { rader.set(kropp.telefon, kropp); }
+    return { ok: true, status: 201, text: async () => '', json: async () => (ny ? [kropp] : []) };
   }
   if (url.endsWith('/pipeline')) {
     const [[, k]] = JSON.parse(opts.body);
@@ -88,7 +104,7 @@ const ENV = { SUPABASE_URL: 'https://abc.supabase.co/', SUPABASE_SERVICE_ROLE_KE
   fn = last(ENV);
   r = await kjor(fn, { body: { samtykke: true, telefon: '912 34 567', kilde: 'cta' }, headers: { origin: 'https://barekylling.no' } });
   assert.strictEqual(r.status, 200);
-  assert.deepStrictEqual(r.data, { ok: true });
+  assert.deepStrictEqual(r.data, { ok: true, ny: true, mine: 1 });
   assert.strictEqual(r.hoder['cache-control'], 'no-store');
   assert.strictEqual(kall[0].url, 'https://abc.supabase.co/rest/v1/venteliste?on_conflict=telefon');
   assert.strictEqual(kall[0].opts.headers.apikey, 'eyJtest');
@@ -103,7 +119,66 @@ const ENV = { SUPABASE_URL: 'https://abc.supabase.co/', SUPABASE_SERVICE_ROLE_KE
   /* Samme nummer to ganger: ok, én rad */
   r = await kjor(fn, { body: { samtykke: true, telefon: '+4791234567' } });
   assert.strictEqual(r.status, 200);
+  assert.strictEqual(r.data.ny, false, 'sto der fra før');
   assert.strictEqual(rader.size, 1);
+
+  /* Maks 2 numre per nettleser. Kapselen holder hasher, aldri numre. */
+  nullstill();
+  const kapsel = (svar) => svar.hoder['set-cookie'].split(';')[0];
+  r = await kjor(fn, { body: { samtykke: true, telefon: '91234567' } });
+  assert.match(r.hoder['set-cookie'], /HttpOnly; Secure; SameSite=Lax/);
+  assert.ok(!r.hoder['set-cookie'].includes('91234567'), 'nummeret står ikke i kapselen');
+  r = await kjor(fn, { body: { samtykke: true, telefon: '91234568' }, headers: { cookie: kapsel(r) } });
+  assert.strictEqual(r.data.mine, 2);
+  const toNumre = kapsel(r);
+  r = await kjor(fn, { body: { samtykke: true, telefon: '91234569' }, headers: { cookie: toNumre } });
+  assert.strictEqual(r.status, 409);
+  r = await kjor(fn, { body: { samtykke: true, telefon: '91234567' }, headers: { cookie: toNumre } });
+  assert.strictEqual(r.status, 200, 'eget nummer på nytt er greit');
+
+  /* Hvor mange pakker: lagres på nummeret, og nytt svar erstatter det gamle */
+  const svarPakker = (telefon, pakker, cookie) => kjor(fn, { body: { handling: 'antall', telefon, pakker }, headers: cookie ? { cookie } : {} });
+  r = await svarPakker('912 34 567', 6, toNumre);
+  assert.deepStrictEqual([r.status, r.data], [200, { ok: true }]);
+  assert.strictEqual(rader.get('+4791234567').pakker, 6);
+  assert.strictEqual(kall[kall.length - 1].opts.method, 'PATCH');
+  assert.deepStrictEqual(JSON.parse(kall[kall.length - 1].opts.body), { pakker: 6 }, 'bare antallet endres');
+  await svarPakker('91234567', 10, toNumre);
+  await svarPakker('91234568', 0, toNumre);
+  assert.strictEqual(rader.get('+4791234567').pakker, 10);
+  assert.strictEqual(rader.get('+4791234568').pakker, 0, '0 = for dyrt');
+  assert.ok(rader.get('+4791234567').samtykke_tid, 'samtykket står urørt');
+
+  /* Summen er offentlig, numrene er det ikke, og svaret mellomlagres */
+  r = await kjor(fn, { method: 'GET' });
+  assert.deepStrictEqual(r.data, { antall: 2, svar: 2, pakker: 10 });
+  assert.match(r.hoder['cache-control'], /s-maxage=60/);
+
+  /* Avvises: ugyldig antall, andres nummer, fremmed side */
+  for (const ugyldig of [1, 5, 1000, -3, '6', null, undefined, 6.5]) {
+    r = await svarPakker('91234567', ugyldig, toNumre);
+    assert.strictEqual(r.status, 400, 'antall ' + ugyldig);
+  }
+  r = await svarPakker('91234567', 6);
+  assert.strictEqual(r.status, 403, 'uten kapsel');
+  r = await svarPakker('98765432', 6, toNumre);
+  assert.strictEqual(r.status, 403, 'nummer fra en annen nettleser');
+  r = await kjor(fn, { body: { handling: 'antall', telefon: '91234567', pakker: 6 }, headers: { cookie: toNumre, origin: 'https://ond.example' } });
+  assert.strictEqual(r.status, 403);
+  assert.strictEqual(rader.get('+4791234567').pakker, 10, 'ingenting ble endret');
+
+  /* Kolonnen finnes ikke ennå: påmelding og telling virker, spørsmålet utelates */
+  utenPakker = true;
+  r = await kjor(fn, { method: 'GET' });
+  assert.deepStrictEqual(r.data, { antall: 2 });
+  r = await svarPakker('91234567', 6, toNumre);
+  assert.deepStrictEqual([r.status, r.data.feil], [503, 'ikke-klar']);
+  utenPakker = false;
+  supabaseNede = true;
+  r = await svarPakker('91234567', 6, toNumre);
+  assert.strictEqual(r.status, 502);
+  r = await kjor(fn, { method: 'GET' });
+  assert.strictEqual(r.status, 502);
 
   /* Ny nøkkeltype (sb_secret_…): bare apikey */
   nullstill();
@@ -148,6 +223,10 @@ const ENV = { SUPABASE_URL: 'https://abc.supabase.co/', SUPABASE_SERVICE_ROLE_KE
   assert.strictEqual(r.status, 429);
   r = await kjor(fn, { body: { samtykke: true, telefon: '91234500' }, headers: { 'x-forwarded-for': '5.6.7.8' } });
   assert.strictEqual(r.status, 200, 'annen IP');
+  /* Svarene har egen teller: full påmeldingsgrense stopper dem ikke */
+  r = await kjor(fn, { body: { samtykke: true, telefon: '91234501' }, headers: { 'x-forwarded-for': '9.9.9.9' } });
+  r = await kjor(fn, { body: { handling: 'antall', telefon: '91234501', pakker: 3 }, headers: { cookie: kapsel(r) } });
+  assert.strictEqual(r.status, 200, 'egen teller for svar');
 
   /* Uten samtykke: 400, ingenting lagres */
   nullstill();

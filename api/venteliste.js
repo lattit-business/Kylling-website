@@ -11,8 +11,17 @@
    når nummeret sto på lista fra før, og mine er hvor mange numre denne
    nettleseren har meldt på.
    GET  /api/venteliste
-     → 200 { antall }                      hvor mange som står på lista (bare tallet,
-                                            ingen numre), mellomlagret i 60 sekunder
+     → 200 { antall, svar?, pakker? }      hvor mange som står på lista (bare tall,
+                                            ingen numre), mellomlagret i 60 sekunder.
+                                            svar = hvor mange som har sagt hvor mye de
+                                            ville kjøpt, pakker = summen. De to utelates
+                                            til kolonnen «pakker» finnes i Supabase, og
+                                            da stiller siden heller ikke spørsmålet.
+   POST /api/venteliste { handling: 'antall', telefon, pakker }
+     → 200 { ok: true }                    ønsket antall er lagret på nummeret (0, 3, 6 eller 10)
+     → 400 { feil: 'pakker' }               ikke et gyldig antall
+     → 403 { feil: 'ikke-paameldt' }        nummeret er ikke meldt på fra denne nettleseren
+     → 503 { feil: 'ikke-klar' }            kolonnen «pakker» mangler
    POST /api/venteliste { handling: 'avmeld', telefon, nettside? }
      → 200 { ok: true }                    nummeret er slettet (samme svar om det
                                             ikke sto på lista, så ingen kan sjekke
@@ -59,6 +68,9 @@ const TABELL = 'venteliste';
 const GRENSE = { antall: 10, vindu: 600 };
 /* Bytt når samtykketeksten i skjemaet endres, så vi vet hva hver enkelt sa ja til */
 const SAMTYKKE_VERSJON = 'sms-drop1-boks-2026-12-06b';
+/* Det folk kan svare på «Hvor mange ville du kjøpt først?». 0 = for dyrt.
+   Endrer du disse, må sjekken i supabase/venteliste.sql endres også. */
+const PAKKER = [0, 3, 6, 10];
 
 function supabase(env) {
   const url = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -108,10 +120,10 @@ function settKapsel(res, hasher) {
     '; HttpOnly; Secure; SameSite=Lax');
 }
 
-function send(res, status, data) {
+function send(res, status, data, mellomlager) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', mellomlager || 'no-store');
   res.end(JSON.stringify(data));
 }
 
@@ -137,10 +149,10 @@ function ipHash(req, salt) {
 }
 
 /* true når grensen er nådd. Feiler Upstash, slipper vi forespørselen gjennom. */
-async function forMange(redis, ip) {
+async function forMange(redis, ip, navn) {
   if (!redis) { return false; }
   const vindu = Math.floor(Date.now() / 1000 / GRENSE.vindu);
-  const k = `bk:venteliste:fart:${ip}:${vindu}`;
+  const k = `bk:venteliste:${navn}:${ip}:${vindu}`;
   try {
     const svar = await fetch(redis.url + '/pipeline', {
       method: 'POST',
@@ -162,17 +174,26 @@ module.exports = async function venteliste(req, res) {
     return send(res, 503, { feil: 'ikke-koblet', hjelp: 'Supabase er ikke koblet til. Se «Venteliste (Supabase)» i README.md.' });
   }
 
-  /* Antall påmeldte til plass-baren. Bare et tall, aldri numre. */
+  /* Antall påmeldte til plass-baren, og hvor mange pakker de ønsker seg.
+     Bare tall, aldri numre. */
   if (req.method === 'GET') {
     const h = { apikey: db.nokkel, Prefer: 'count=exact' };
     if (db.nokkel.startsWith('eyJ')) { h.Authorization = 'Bearer ' + db.nokkel; }
-    try {
-      const svar = await fetch(`${db.url}/rest/v1/${TABELL}?select=telefon`, { method: 'HEAD', headers: h });
+    const tell = async (filter) => {
+      const svar = await fetch(`${db.url}/rest/v1/${TABELL}?select=telefon${filter}`, { method: 'HEAD', headers: h });
       const omrade = svar.headers && svar.headers.get ? svar.headers.get('content-range') : '';
-      const antall = parseInt(String(omrade || '').split('/')[1], 10);
-      if (!svar.ok || isNaN(antall)) { return send(res, 502, { feil: 'telling' }); }
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-      return send(res, 200, { antall });
+      const n = parseInt(String(omrade || '').split('/')[1], 10);
+      return svar.ok && !isNaN(n) ? n : null;
+    };
+    try {
+      const [antall, ...perSvar] = await Promise.all([tell(''), ...PAKKER.map((p) => tell('&pakker=eq.' + p))]);
+      if (antall === null) { return send(res, 502, { feil: 'telling' }); }
+      const data = { antall };
+      if (perSvar.every((n) => n !== null)) {
+        data.svar = perSvar.reduce((sum, n) => sum + n, 0);
+        data.pakker = perSvar.reduce((sum, n, i) => sum + n * PAKKER[i], 0);
+      }
+      return send(res, 200, data, 'public, s-maxage=60, stale-while-revalidate=300');
     } catch (e) {
       console.error('venteliste: telling feilet', e);
       return send(res, 502, { feil: 'telling' });
@@ -207,10 +228,15 @@ module.exports = async function venteliste(req, res) {
   if (!telefon) { return send(res, 400, { feil: 'ugyldig-nummer' }); }
 
   const avmeld = kropp.handling === 'avmeld';
-  if (!avmeld && kropp.samtykke !== true) { return send(res, 400, { feil: 'samtykke-mangler' }); }
+  const onske = kropp.handling === 'antall';
+  if (!avmeld && !onske && kropp.samtykke !== true) { return send(res, 400, { feil: 'samtykke-mangler' }); }
+  if (onske && !PAKKER.includes(kropp.pakker)) { return send(res, 400, { feil: 'pakker' }); }
+  /* Bare nettleseren som meldte på nummeret, kan svare for det */
+  if (onske && !lesKapsel(req).includes(nummerHash(telefon, db.nokkel))) { return send(res, 403, { feil: 'ikke-paameldt' }); }
 
+  /* Egen teller for svarene, så de ikke bruker opp påmeldingene til folk på samme nett */
   const redis = upstash(process.env);
-  if (await forMange(redis, ipHash(req, redis ? redis.token : ''))) {
+  if (await forMange(redis, ipHash(req, redis ? redis.token : ''), onske ? 'antall' : 'fart')) {
     return send(res, 429, { feil: 'for-mange' });
   }
 
@@ -235,6 +261,23 @@ module.exports = async function venteliste(req, res) {
       const igjen = lesKapsel(req).filter((h) => h !== nummerHash(telefon, db.nokkel));
       settKapsel(res, igjen);
       return send(res, 200, { ok: true, mine: igjen.length });
+    }
+
+    /* Hvor mange pakker vedkommende ville kjøpt. Et nytt svar erstatter det gamle. */
+    if (onske) {
+      const svar = await fetch(`${db.url}/rest/v1/${TABELL}?telefon=eq.${encodeURIComponent(telefon)}`, {
+        method: 'PATCH',
+        headers: hoder,
+        body: JSON.stringify({ pakker: kropp.pakker })
+      });
+      if (svar.ok) { return send(res, 200, { ok: true }); }
+      const tekst = await svar.text().catch(() => '');
+      if (svar.status === 400 && /PGRST204|pakker/.test(tekst)) {
+        console.warn('venteliste: kolonnen pakker mangler. Kjør supabase/venteliste.sql på nytt.');
+        return send(res, 503, { feil: 'ikke-klar' });
+      }
+      console.error('venteliste: ønsket antall ble ikke lagret, Supabase svarte ' + svar.status + ' ' + tekst.slice(0, 300));
+      return send(res, 502, { feil: 'lagring' });
     }
 
     /* Maks 2 numre per bruker: har nettleseren alt meldt på 2 andre, stopp her */

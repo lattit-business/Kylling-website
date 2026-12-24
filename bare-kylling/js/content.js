@@ -33,6 +33,15 @@ window.BK = {
     ventelisteEndepunkt: 'api/venteliste',
     /* Antall plasser på Drop 1. Baren viser ekte påmeldte mot dette tallet. */
     drop1Plasser: 100,
+    /* «Hvor mange ville du kjøpt først?», rett etter påmeldingen. Svarene viser
+       hvor mye vi kan be produsenten lage. Priser i hele kroner, inkludert mva,
+       bestemt av Lars 2026-12-22. Når bestillingssiden er inne, brukes prisene
+       derfra (bestilling.storrelser) i stedet. Tom liste = spør ikke.          */
+    antallValg: [
+      { antall: 3,  pris: 199 },
+      { antall: 6,  pris: 379 },
+      { antall: 10, pris: 599 }
+    ],
 
     /* Ekte e-postadresse. Brukes i feilmeldingene til påmeldingsskjemaet.
        Lenken i footeren og kontaktseksjonen på forsiden står fast i HTML-en

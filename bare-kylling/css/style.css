@@ -2611,6 +2611,29 @@ html:not(.anim) .pikselkylling, .anim--myk .pikselkylling { left: clamp(1rem, 4v
 /* Skjemaet: avrundede, men skarpere hjørner enn pillen */
 .form--drop .form__input, .form--drop .form__row .btn { border-radius: 14px; }
 
+/* Etter påmeldingen: ett spørsmål (hvor mange pakker), så en delelenke */
+.form__done-note { margin: .7rem 0 0; font-weight: 500; font-size: 1rem; line-height: 1.5; max-width: 44ch; }
+.form__etter { margin-top: 1.6rem; display: grid; gap: .8rem; justify-items: start; }
+.form__etter + .form__etter { margin-top: 1.2rem; }
+.form__etter-h { margin: 0; font-weight: 800; font-size: 1.2rem; line-height: 1.3; }
+.form__etter-note { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--ink-soft); }
+.form__etter-note:empty { display: none; }
+.form__antall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; width: 100%; }
+.antall-knapp {
+  display: grid; gap: .1rem; min-height: 64px; padding: .7rem .5rem; text-align: center;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--cream-hi); color: var(--ink);
+  font: inherit; cursor: pointer; transition: transform .15s var(--ease-ut), background .15s var(--ease), color .15s var(--ease);
+}
+.antall-knapp b { font-weight: 800; font-size: 1.05rem; }
+.antall-knapp span { font-size: .95rem; }
+.antall-knapp:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+.antall-knapp:focus-visible, .form__dyrt:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.antall-knapp:disabled, .form__dyrt:disabled { opacity: .55; cursor: default; transform: none; }
+.form__dyrt {
+  min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: .95rem;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
 /* Plassbaren: kyllingen løper mot egget i enden */
 .form--drop .plassbar { overflow: visible; position: relative; margin-top: 1.6rem; }
 .form--drop .plassbar i { position: relative; min-width: 14px; }
