@@ -153,6 +153,18 @@ Uten nøklene svarer funksjonen 503, og skjemaet viser «Noe gikk galt» med
 e-postadressen som reserve. Det samme skjer på kopien på GitHub Pages, som
 ikke kjører Vercel-funksjoner.
 
+### Hvor mange pakker folk vil ha
+
+Rett etter påmeldingen spør siden «Hvor mange ville du kjøpt først?» med prisene
+fra `config.antallValg` i `js/content.js`. Svaret er frivillig og ikke bindende, og
+lagres i kolonnen `pakker` (0 = for dyrt). Summen står i `pakker` på
+[/api/venteliste](https://www.barekylling.no/api/venteliste), og kan vises til en
+produsent. **Kjør `supabase/venteliste.sql` på nytt** for å lage kolonnen. Til det er
+gjort, stiller siden ikke spørsmålet. Etterpå kan folk dele lenken
+`/venteliste?fra=venn`, og de som kommer derfra, får `-venn` bak `kilde`. QR-kodene
+bruker `fra=skole` og `fra=gym` på samme måte. Se hvor folk kommer fra:
+`select kilde, count(*) from public.venteliste group by kilde order by 2 desc;`
+
 ### Vern mot spam
 
 - Bare forespørsler fra egen side (samme vert) godtas.

@@ -385,8 +385,88 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (d && typeof d.antall === 'number') { plassAntall = d.antall; visPlasser(); }
+        kanSvare = !!d && typeof d.pakker === 'number';
       })
       .catch(function () {});
+  }
+
+  /* Etter påmeldingen: «Hvor mange ville du kjøpt først?» (frivillig, ett trykk),
+     og så en knapp for å dele lenken. Serveren sier fra om den kan lagre svaret
+     (GET gir «pakker»). Kan den ikke det, hopper vi rett til delingen.
+     Delingen sender bare lenken og gir ingen belønning. Da er den lov etter
+     Forbrukertilsynets regler for «tips en venn».                              */
+  var kanSvare = false;
+  var STORRELSER = (BK.bestilling && BK.bestilling.storrelser) || CFG.antallValg || [];
+
+  function visDeling(form, kilde) {
+    var boks = el('div', 'form__etter');
+    var knapp = el('button', 'btn btn--ink', 'Del lenken');
+    var svar = el('p', 'form__etter-note');
+    var adresse = location.origin + '/venteliste?fra=venn';
+    knapp.type = 'button';
+    svar.setAttribute('role', 'status');
+    knapp.addEventListener('click', function () {
+      if (window.bkMaal) { window.bkMaal('venteliste_del', { skjema: kilde, side: location.pathname }); }
+      if (navigator.share) { navigator.share({ url: adresse }).catch(function () {}); return; }
+      var visLenke = function () { svar.textContent = 'Kopier lenken: ' + adresse; };
+      if (!navigator.clipboard) { visLenke(); return; }
+      navigator.clipboard.writeText(adresse).then(function () { svar.textContent = 'Lenken er kopiert.'; }, visLenke);
+    });
+    boks.appendChild(el('p', 'form__etter-h', 'Kjenner du noen som ville likt den?'));
+    boks.appendChild(knapp);
+    boks.appendChild(svar);
+    form.appendChild(boks);
+  }
+
+  function visAntall(form, telefon, kilde) {
+    if (!kanSvare || !STORRELSER.length) { visDeling(form, kilde); return; }
+    var boks = el('div', 'form__etter');
+    var valg = el('div', 'form__antall');
+    var note = el('p', 'form__etter-note', 'Foreløpige priser, og du binder deg ikke til noe. Svaret hjelper oss å vite hvor mye vi skal lage.');
+    var id = 'antall-' + kilde;
+    var overskrift = el('p', 'form__etter-h', 'Hvor mange ville du kjøpt først?');
+    overskrift.id = id;
+    valg.setAttribute('role', 'group');
+    valg.setAttribute('aria-labelledby', id);
+    note.setAttribute('role', 'status');
+
+    function svar(antall) {
+      $$('button', boks).forEach(function (b) { b.disabled = true; });
+      fetch(CFG.ventelisteEndepunkt, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ handling: 'antall', telefon: telefon, pakker: antall })
+      })
+        .then(function (r) {
+          if (!r.ok) { throw new Error('HTTP ' + r.status); }
+          if (window.bkMaal) { window.bkMaal('venteliste_antall', { skjema: kilde, antall: antall, side: location.pathname }); }
+          boks.textContent = '';
+          boks.appendChild(el('p', 'form__etter-h', antall ? 'Notert: ' + antall + ' pakker. Takk!' : 'Notert. Takk for at du sa fra!'));
+          visDeling(form, kilde);
+        })
+        .catch(function () {
+          $$('button', boks).forEach(function (b) { b.disabled = false; });
+          note.textContent = 'Svaret ble ikke lagret. Prøv igjen. Du står på lista uansett.';
+        });
+    }
+
+    STORRELSER.forEach(function (s) {
+      var b = el('button', 'antall-knapp');
+      b.type = 'button';
+      b.appendChild(el('b', null, s.antall + ' pakker'));
+      b.appendChild(el('span', null, s.pris + ' kr'));
+      b.addEventListener('click', function () { svar(s.antall); });
+      valg.appendChild(b);
+    });
+    var dyrt = el('button', 'form__dyrt', 'Ingen av dem, det er for dyrt');
+    dyrt.type = 'button';
+    dyrt.addEventListener('click', function () { svar(0); });
+
+    boks.appendChild(overskrift);
+    boks.appendChild(valg);
+    boks.appendChild(dyrt);
+    boks.appendChild(note);
+    form.appendChild(boks);
   }
 
   /* Maks 2 numre per bruker. Serveren håndhever det med en informasjonskapsel;
@@ -406,6 +486,9 @@
     var status = $('.form__status', form);
     var knapp = $('button[type="submit"]', form);
     var kilde = form.getAttribute('data-kilde') || 'cta';
+    /* Hvor folk kom fra: delt lenke (venn) eller QR-kode (skole, gym). Bare disse tre lagres. */
+    var fra = location.search.match(/[?&]fra=(venn|skole|gym)(?=&|$)/);
+    if (fra) { kilde += '-' + fra[1]; }
     var startet = false;
     var smak = '';
 
@@ -428,11 +511,12 @@
       if (html) { status.innerHTML = tekst; } else { status.textContent = tekst; }
     }
 
-    function ferdig(tekst) {
+    function ferdig(tekst, resten) {
       form.classList.add('is-done');
       status.className = 'form__status is-ok';
       status.textContent = '';
       status.appendChild(el('p', 'form__done', tekst));
+      status.appendChild(el('p', 'form__done-note', resten));
       feir(status);
     }
 
@@ -528,12 +612,14 @@
         .then(function (d) {
           settMine(d && typeof d.mine === 'number' ? d.mine : mineNumre() + 1);
           if (d && d.ny === false) {
-            ferdig('Nummeret står allerede på lista, så du er med. Vi sender én SMS når Drop 1 åpner.');
+            ferdig('Du er alt på lista!', 'Vi sender én SMS når Drop 1 åpner.');
+            visAntall(form, verdi, kilde);
             return;
           }
           if (window.bkMaal) { window.bkMaal('venteliste_paamelding', { skjema: kilde, side: location.pathname }); }
           if (plassAntall !== null) { plassAntall += 1; visPlasser(); }
-          ferdig('Du er med! Du får kjøpe før alle andre, og du er med i trekningen der én vinner får 10 gratis pakker. Vi sender én SMS når Drop 1 åpner.');
+          ferdig('Du er med!', 'Vi sender én SMS når Drop 1 åpner. Du får kjøpe før alle andre, og du er med i trekningen av 10 gratis pakker.');
+          visAntall(form, verdi, kilde);
         })
         .catch(function (feil) {
           knapp.disabled = false;

@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css?v=20261204" />
-<link rel="stylesheet" href="css/style.css?v=20261206c" />
+<link rel="stylesheet" href="css/style.css?v=20261224" />
 <!-- Slår på animasjoner før første opptegning (ingen blinking). Har brukeren
      «redusert bevegelse» på, brukes bare myke toninger (.anim--myk). -->
 <script>(function(h){if(!('IntersectionObserver'in window))return;h.classList.add('anim');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('anim--myk');setTimeout(function(){[].forEach.call(document.querySelectorAll('.hero__img,.launch__cutout img'),function(i){i.classList.add('klar')})},3000)})(document.documentElement)</script>
@@ -151,10 +151,12 @@
     <ul>
       <li>Mobilnummeret ditt (lagres som +47XXXXXXXX).</li>
       <li>Når du meldte deg på, og hvilken samtykketekst du sa ja til.</li>
-      <li>Hvilket skjema på nettsiden du brukte (for eksempel forsiden eller ventelistesiden).</li>
+      <li>Hvilket skjema på nettsiden du brukte (for eksempel forsiden eller ventelistesiden), og om du kom fra en lenke noen delte med deg eller en av QR-kodene våre.</li>
+      <li>Hvor mange pakker du sier at du ville kjøpt, hvis du svarer på det. Det er frivillig.</li>
     </ul>
     <h3>Hvorfor, og hvilket grunnlag</h3>
     <p>Vi bruker nummeret til å sende deg <strong>én SMS</strong> når Drop 1 åpner, altså når Bare Kylling kan kjøpes, med beskjed om hvordan du bestiller. Det er markedsføring, og derfor ber vi om samtykket ditt før vi lagrer noe (personvernforordningen artikkel 6 nr. 1 bokstav a og markedsføringsloven § 15). Du sier ja ved å krysse av i boksen «Ja, send meg én SMS når Drop 1 åpner». Boksen er ikke krysset av på forhånd, og uten krysset lagres ingenting. Står du på lista når Drop 1 åpner, er du også med i trekningen der én vinner får 10 gratis pakker. Vinneren får beskjed i den samme SMS-en, og nummeret brukes ikke til noe annet. Smaken du velger først, lagres sammen med nummeret, så vi vet hvilken smak folk vil ha mest.</p>
+    <p>Svarer du på hvor mange pakker du ville kjøpt, lagres svaret sammen med nummeret. Vi bruker det til å finne ut hvor mye vi skal lage, og grunnlaget er samtykket du gir ved å svare. Snakker vi med en produsent, forteller vi bare hvor mange pakker alle ønsker til sammen, aldri hvem som har svart. Svaret er ikke en bestilling, og det slettes samtidig med nummeret.</p>
     <p>Du får ingen andre meldinger, nummeret brukes ikke til noe annet, og det selges ikke og deles ikke med andre. Du kan trekke samtykket når som helst, og da sletter vi nummeret. Å trekke samtykket påvirker ikke det vi gjorde før du trakk det.</p>
     <h3>Vern mot spam</h3>
     <p>For å stoppe roboter som sender inn mange numre, teller vi forsøk per IP-adresse i ti minutter. Vi lagrer ikke selve IP-adressen, bare en hash (en enveis kode) av den. En hash er ikke helt anonym, så vi behandler den som en personopplysning. Grunnlaget er vår berettigede interesse i å holde lista fri for misbruk (artikkel 6 nr. 1 bokstav f).</p>
@@ -173,7 +175,7 @@
     <h2 id="statistikk">Statistikk (Google Analytics og Vercel)</h2>
     <p>Sier du ja til <strong>statistikk</strong> i banneret, bruker vi to verktøy:</p>
     <ul>
-      <li><strong>Google Analytics 4</strong> (lastet via Google Tag Manager, levert av Google Ireland Ltd.). Den setter informasjonskapsler og samler inn hvilke sider du ser, hvor lenge, hvilken side eller kampanje du kom fra (for eksempel en QR-kode på en plakat), omtrentlig sted (by eller land), enhet og nettleser. Vi registrerer også noen handlinger: at noen trykker på knappen til ventelista, melder seg på, trykker på e-postadressen vår eller lenker til sosiale medier. Vi sender <strong>aldri</strong> mobilnummer, e-post eller navn til Google.</li>
+      <li><strong>Google Analytics 4</strong> (lastet via Google Tag Manager, levert av Google Ireland Ltd.). Den setter informasjonskapsler og samler inn hvilke sider du ser, hvor lenge, hvilken side eller kampanje du kom fra (for eksempel en QR-kode på en plakat), omtrentlig sted (by eller land), enhet og nettleser. Vi registrerer også noen handlinger: at noen trykker på knappen til ventelista, melder seg på, svarer på hvor mange pakker de ville kjøpt, deler lenken, trykker på e-postadressen vår eller lenker til sosiale medier. Vi sender <strong>aldri</strong> mobilnummer, e-post eller navn til Google.</li>
       <li><strong>Vercel Web Analytics</strong>, som teller besøk uten informasjonskapsler. For å telle unike besøk lager Vercel en hash av forespørselen din, og ifølge Vercel kastes den etter 24 timer.</li>
     </ul>
     <p><strong>Formål:</strong> å forstå hvordan siden brukes, hvilke plakater og kampanjer som virker, og hvor mange som melder seg på ventelista, slik at vi kan gjøre siden og markedsføringen bedre. Vi ser samlede tall i rapportene, ikke hvem du er.</p>
@@ -285,7 +287,7 @@
 
     <h2 id="endringer">Endringer</h2>
     <p>Endrer vi hva vi lagrer eller hvorfor, oppdaterer vi denne siden. Gjelder endringen ventelista, ber vi om nytt samtykke før vi bruker nummeret ditt til noe nytt.</p>
-    <p class="juss__dato">Sist oppdatert 4. desember 2026.</p>
+    <p class="juss__dato">Sist oppdatert 24. desember 2026.</p>
 
   </div>
 </section>
@@ -347,7 +349,7 @@
 </footer>
 <!-- BK:FELLES bunn END -->
 
-<script src="js/content.js?v=20261206c"></script>
-<script src="js/main.js?v=20261206c"></script>
+<script src="js/content.js?v=20261224"></script>
+<script src="js/main.js?v=20261224"></script>
 </body>
 </html>
