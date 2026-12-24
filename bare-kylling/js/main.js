@@ -486,7 +486,9 @@
     var status = $('.form__status', form);
     var knapp = $('button[type="submit"]', form);
     var kilde = form.getAttribute('data-kilde') || 'cta';
-    if (/[?&]fra=venn(&|$)/.test(location.search)) { kilde += '-venn'; }   /* kom via delt lenke */
+    /* Hvor folk kom fra: delt lenke (venn) eller QR-kode (skole, gym). Bare disse tre lagres. */
+    var fra = location.search.match(/[?&]fra=(venn|skole|gym)(?=&|$)/);
+    if (fra) { kilde += '-' + fra[1]; }
     var startet = false;
     var smak = '';
 
